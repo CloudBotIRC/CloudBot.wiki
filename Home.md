@@ -6,6 +6,7 @@ Cloudbot was originally a clone of [Skybot](http://github.com/rmmh/skybot) by rm
 
 ----------------------------------------------------
 
+### Downloading
 To get skybot, please download a zipball of the master branch (or clone it if you have git handy).
 Before you can run the bot, you need to install a few Python modules. These are *LXML* and *BeautifulSoup*.  On Ubuntu these can be installed using the following commands:
 
