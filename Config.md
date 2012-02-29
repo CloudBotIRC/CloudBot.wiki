@@ -84,17 +84,23 @@ On first run this file is created with default settings:
 You can clone this section, and add a coma to make a second connection.
 
 '''json
+{
+          "connections":
+          {
+            "Server1":
             {
-              "...": "restofconfig".
+              ...
               "stayalive": "",
               "stayalive_delay": "20"
             },
             "Server2":
             {
-              "server": "irc.mysite.com",
-              "nick": "MyNewCloudBot",
-              "...": "restofconfig",
-             }
+              "server": "irc.my.net",
+              ...
+            }
+          },
+          ...
+}
 '''
 
 ### Disabled Plugins
