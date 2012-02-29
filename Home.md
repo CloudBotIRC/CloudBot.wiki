@@ -9,6 +9,5 @@ Welcome to the wiki for `Cloudbot`, the open source, easy to use `Python` IRC bo
 
 ## Other
 
-### RFC
 ### Misc
 * [Other Bots](http://git.io/cloudbotinsp)
