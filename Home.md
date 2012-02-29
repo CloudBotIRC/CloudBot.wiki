@@ -10,3 +10,5 @@ Welcome to the wiki for `Cloudbot`!
 ## Other
 
 ### RFC
+### Misc
+* [Other Bots](http://git.io/cloudbotinsp)
