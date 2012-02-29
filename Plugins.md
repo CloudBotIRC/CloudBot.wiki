@@ -23,7 +23,7 @@ def echo(inp):
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
-`CloudBot` continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
+CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
 
 The decorators found in util/hook.py mark functions as plugins of various types. hook.command marks a function as a command, with the command name defaulting to the function name.
 
@@ -104,7 +104,8 @@ re -- the result of doing re.match(hook, msg)
 ### objects:
 
 say(msg): obvious
-reply(msg): say(input.nick + ": " + msg)
+me(action): makes the bot act something out "* **botname** dances with Luke!"
+reply(msg): say("("input.nick + ") " + msg)
 msg(target, msg): sends msg to target
 (other irc commands, like mode, topic, etc)
 
