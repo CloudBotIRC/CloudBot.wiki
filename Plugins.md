@@ -80,10 +80,10 @@ Takes an argument corresponding to the regex string (not the compiled regex), fo
 
 Hooks onto a raw IRC command. When the bot receives this command, it triggers the hook. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. To hook all IRC activity use '*'.
 
-Some useful events to hook onto are:
-* PRIVMSG - called when a user speaks
-* KICK - called when a user is kicked
-* NICK - called when a user 
+Some useful events to hook onto are:  
+* PRIVMSG - called when a user speaks  
+* KICK - called when a user is kicked  
+* NICK - called when a user   
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]; I don't know what it's like for NICK or other 'commands'.
 
@@ -95,17 +95,17 @@ is the bot itself.
 
 ### input attributes:
 
-nick -- string, the nickname of whoever sent the message
-channel -- string, the channel the message was sent on. Equal to nick if it's a private message.
-msg -- string, the line that was sent
-raw -- string, the raw full line that was sent
-re -- the result of doing re.match(hook, msg)
+nick -- string, the nickname of whoever sent the message  
+channel -- string, the channel the message was sent on. Equal to nick if it's a private message.  
+msg -- string, the line that was sent  
+raw -- string, the raw full line that was sent  
+re -- the result of doing re.match(hook, msg)  
 
 ### objects:
 
-say(msg): obvious
-me(action): makes the bot act something out "* **botname** dances with Luke!"
-reply(msg): say("("input.nick + ") " + msg)
-msg(target, msg): sends msg to target
-(other irc commands, like mode, topic, etc)
+say(msg): obvious  
+me(action): makes the bot act something out "* **botname** dances with Luke!"  
+reply(msg): say("("input.nick + ") " + msg)  
+msg(target, msg): sends msg to target  
+(other irc commands, like mode, topic, etc)  
 
