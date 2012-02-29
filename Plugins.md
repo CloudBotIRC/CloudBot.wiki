@@ -14,13 +14,12 @@ from util import hook
 @hook.command
 def echo(inp):
     msg = inp + inp
-    say(msg)
-    return
+    return msg
 ```
 ### usage:
 ```
 <Luke> .echo dance
-<MyNewCloudBot> Luke: dancedance
+<MyNewCloudBot> (Luke) dancedance
 ```
 
 ### explanation:
