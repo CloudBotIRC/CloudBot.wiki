@@ -19,7 +19,7 @@ def echo(inp):
 ### usage:
 ```
 <Luke> .echo dance
-<MyNewCloudBot> dancedance
+<MyNewCloudBot> (Luke) dancedance
 ```
 
 ### explanation:
