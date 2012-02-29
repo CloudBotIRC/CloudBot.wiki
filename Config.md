@@ -39,6 +39,10 @@ On first run this file is created with default settings:
             "mc_user": "INSERT MINECRAFT USERNAME HERE",
             "mc_pass": "INSERT MINECRAFT PASSWORD HERE"
           },
+          "wrapper":
+          {
+            "backgrounder": "screen"
+          },
           "censored_strings":
           [
             "mypass",
@@ -86,6 +90,13 @@ An array of text, containing the names of commands you do not want to use
 ### API Keys
 
 A collection of various API keys to be used with various plugins
+
+### Wrapper
+Settings for the wrapper
+
+#### Required
+
+* backgrounder: screen/daemon, used to choose the command used to background the bot (daemon)
 
 ### Censored Strings
 
