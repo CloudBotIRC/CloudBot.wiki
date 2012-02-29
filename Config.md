@@ -4,7 +4,7 @@ CloudBot uses a JSON configuration file to hold settings: `config`
 
 On first run this file is created with default settings:
 
-`
+```
 {
           "connections":
           {
@@ -50,7 +50,7 @@ On first run this file is created with default settings:
             "!tell /x"
           ],
           "admins": ["myname"]
-`
+```
 
 h2. Options
 
