@@ -96,6 +96,7 @@ You can clone this section, and add a coma to make a second connection.
             "Server2":
             {
               "server": "irc.my.net",
+              "nick": "MyNewCloudBot",
               ...
             }
           },
