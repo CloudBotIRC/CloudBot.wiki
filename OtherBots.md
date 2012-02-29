@@ -1,6 +1,6 @@
 # Other Bots
 
-Other bots we should "borrow" ideas from:
+Other bots we should *'borrow'* ideas from:
 
 ## supybot http://supybot.com/
 * horribly bloated plugin structure, each plugin has its own directory and 4 files (unit testing for plugins what)

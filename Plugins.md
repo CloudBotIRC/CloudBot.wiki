@@ -1,6 +1,6 @@
 # Writing Plugins
 
-Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
+Writing plugins for `CloudBot` is simple!  This page seeks to detail all you need to know to write your own plugins.
 
 ## Learning by example
 
@@ -23,7 +23,7 @@ def echo(inp):
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
-CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
+`CloudBot` continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
 
 The decorators found in util/hook.py mark functions as plugins of various types. hook.command marks a function as a command, with the command name defaulting to the function name.
 
