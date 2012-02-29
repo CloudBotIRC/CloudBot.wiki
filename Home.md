@@ -1,6 +1,6 @@
 # CloudBot
 
-Welcome to the wiki for `Cloudbot`!
+Welcome to the wiki for `Cloudbot`, the open source, easy to use `Python` IRC bot!
 
 ## Important Pages
 
