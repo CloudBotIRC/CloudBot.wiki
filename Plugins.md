@@ -96,19 +96,19 @@ is the bot itself.
 
 ## misc:
 
-### input attributes:
+### attributes of input:
 
-nick -- string, the nickname of whoever sent the message  
-channel -- string, the channel the message was sent on. Equal to nick if it's a private message.  
-msg -- string, the line that was sent  
-raw -- string, the raw full line that was sent  
-re -- the result of doing re.match(hook, msg)  
+* nick: string, the nickname of whoever sent the message  
+* channel: string, the channel the message was sent on. Equal to nick if it's a private message.  
+* msg: string, the line that was sent  
+* raw: string, the raw full line that was sent  
+* re: the result of doing re.match(hook, msg)  
 
 ### objects:
 
-say(msg): obvious  
-me(action): makes the bot act something out "* **botname** dances with Luke!"  
-reply(msg): say("("input.nick + ") " + msg)  
-msg(target, msg): sends msg to target  
+* say(msg): obvious (**Luke**: Want to dance?)
+me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
+reply(msg): say("("input.nick + ") " + msg) ((**Luke**) That was fun!)  
+msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
 (other irc commands, like mode, topic, etc)  
 
