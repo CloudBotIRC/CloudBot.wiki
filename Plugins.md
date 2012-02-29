@@ -19,13 +19,13 @@ def echo(inp):
 ```
 ### usage:
 ```
-<Luke> .echo hots
-<MyNewCloudBot> Luke: hotshots
+<Luke> .echo dance
+<MyNewCloudBot> Luke: dancedance
 ```
 
 ### explanation:
 
-This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
+This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", "MyNewCloudBot; echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
 CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
 
