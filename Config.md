@@ -36,8 +36,8 @@ On first run this file is created with default settings:
             "bitly_api": "INSERT API KEY FROM bitly.com HERE",
             "wolframalpha": "INSERT API KEY FROM wolframalpha.com HERE",
             "lastfm": "INSERT API KEY FROM lastfm HERE",
-            "mc_user": "INSERT MINECRAFT USERNAME HERE (used to check login servers in mctools.py)",
-            "mc_pass": "INSERT MINECRAFT PASSWORD HERE (used to check login servers in mctools.py)"
+            "mc_user": "INSERT MINECRAFT USERNAME HERE",
+            "mc_pass": "INSERT MINECRAFT PASSWORD HERE"
           },
           "censored_strings":
           [
