@@ -39,15 +39,8 @@ On first run this file is created with default settings:
           },
           "censored_strings":
           [
-            "DCC SEND",
-            "1nj3ct",
-            "thewrestlinggame",
-            "startkeylogger",
-            "hybux",
-            "\\0",
-            "\\x01",
-            "!coz",
-            "!tell /x"
+            "mypass",
+            "mysecret"
           ],
           "admins": ["myname"]
 }
@@ -83,3 +76,19 @@ Optional:
 ### Disabled Plugins
 
 An array of text, containing the names of plugins you do not want to use
+
+### Disabled Commands
+
+An array of text, containing the names of commands you do not want to use
+
+### Api Keys
+
+A collection of various API keys to be used with various plugins
+
+### Censored Strings
+
+A collection of phrases that will be stared out (***) in the output
+
+### Admins
+
+A comma-separated list of bot admins
