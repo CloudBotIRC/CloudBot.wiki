@@ -1,5 +1,7 @@
 # Writing Plugins
 
+Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
+
 ## Learning by example
 
 ### plugins/echo.py:
@@ -17,7 +19,7 @@ def echo(inp):
 <MyNewCloudBot> Luke: hotshots
 ```
 
-## Explanation
+### explanation:
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
