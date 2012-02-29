@@ -80,3 +80,6 @@ Optional:
 * stayalive: Ping the server on a timer (False)
 * stayalive_delay: Timer delay for stayalive (20)
 
+### Disabled Plugins
+
+An array of text, containing the names of plugins you do not want to use
