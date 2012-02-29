@@ -83,9 +83,9 @@ Takes an argument corresponding to the regex string (not the compiled regex), fo
 Hooks onto a raw IRC command. When the bot receives this command, it triggers the hook. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. To hook all IRC activity use '*'.
 
 Some useful events to hook onto are:  
-* PRIVMSG - called when a user speaks
-* KICK - called when a user is kicked
-* NICK - called when a user changes nick
+* PRIVMSG - called when a user speaks  
+* KICK - called when a user is kicked  
+* NICK - called when a user changes nick  
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]; I don't know what it's like for NICK or other 'commands'.
 
