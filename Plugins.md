@@ -107,8 +107,8 @@ is the bot itself.
 ### objects:
 
 * say(msg): obvious (**Luke**: Want to dance?)
-me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
-reply(msg): say("("input.nick + ") " + msg) ((**Luke**) That was fun!)  
-msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
-(other irc commands, like mode, topic, etc)  
+* me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
+* reply(msg): say("("input.nick + ") " + msg) ((**Luke**) That was fun!)  
+* msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
+* (other irc commands, like mode, topic, etc)  
 
