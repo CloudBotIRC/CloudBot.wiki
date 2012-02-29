@@ -50,6 +50,7 @@ On first run this file is created with default settings:
             "!tell /x"
           ],
           "admins": ["myname"]
+}
 ```
 
 ## Options
