@@ -2,6 +2,8 @@
 
 Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
 
+(We'd also love it if you helped give back to this project! Send us your custom plugins for inclusion!)
+
 ## Learning by example
 
 ### plugins/echo.py:
