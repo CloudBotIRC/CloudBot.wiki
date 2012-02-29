@@ -79,6 +79,20 @@ On first run this file is created with default settings:
 * stayalive: Ping the server on a timer (False)
 * stayalive_delay: Timer delay for stayalive (20)
 
+#### Multiple Connections
+
+You can clone this section, and add a coma to make a second connection.
+
+'''json
+              "stayalive": "",
+              "stayalive_delay": "20"
+            },
+            "Server2":
+            {
+              "server": "irc.mysite.com",
+              "nick": "MyNewCloudBot",
+'''
+
 ### Disabled Plugins
 
 An array of text, containing the names of plugins you do not want to use
