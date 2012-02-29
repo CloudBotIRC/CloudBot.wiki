@@ -52,27 +52,26 @@ On first run this file is created with default settings:
           "admins": ["myname"]
 ```
 
-h2. Options
-
-Connections is an associative array of connection_name : connection_settings key/value pairs.
-
-connection_settings:
-
+## Options
+### Connections
 Required:
-      * nick: the name of the bot.
-      * server: the hostname of the irc server.
-      * channels: channels to join. A list of strings. Can be []
+    * server: The serer to connect to (irc.esper.net)
+    * nick: The name of the bot (MyNewCloudBot)
+    * channels: A list of channels to join (#cloudbot)
+    * command_prefix: The prefix before bot commands (.)
 
 Optional:
-      * port: defaults to 6667. The port to connect to.
-      * user: defaults to "skybot". (user@netmask)
-      * realname: defaults to "Skybot - Python bot - http://bitbucket.org/Scaevolus/skybot" (Shown in whois)
-      * server_password: the server password. Omit if not needed.
-      * nickserv_password: defaults to "" (no login is performed)
-      * nickserv_name: defaults to "nickserv" (standard on most networks)
-      * nickserv_command: defaults to "IDENTIFY %s" (interpolated with password)
-      * ssl: defaults to false. Set to true to connect to the server using SSL
-      * ignore_cert: defaults to true. Set to false to validate the certificate that the remote host uses for the SSL connection.
+    * port: The port to connect to (6667) The port to connect to.
+    * user: The bot's username (cloudbot)
+    * realname: Real name for whois (CloudBot - http://git.io/cloudbot)
+    * server_password: Server password (None)
+    * ssl: Enable/disable SSL (False)
+    * ignore_cert: Verify SSL certificate (True)
+    * nickserv_name: Name of network NickServ (nickserv)
+    * nickserv_command: Command used to identify to NickServ (IDENTIFY %S)
+    * nickserv_password: NickServ password (None)
+    * stayalive: Ping the server on a timer (False)
+    * stayalive_delay: Timer delay for stayalive (20)
 
 h2. Examples
 
