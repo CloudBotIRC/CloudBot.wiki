@@ -41,7 +41,7 @@ On first run this file is created with default settings:
           },
           "wrapper":
           {
-            "backgrounder": "screen"
+            "backend": "daemon"
           },
           "censored_strings":
           [
@@ -96,7 +96,7 @@ Settings for the wrapper
 
 #### Required
 
-* backgrounder: screen/daemon, used to choose the command used to background the bot (daemon)
+* backend: screen/daemon, used to choose the command used to background the bot (daemon)
 
 ### Censored Strings
 
