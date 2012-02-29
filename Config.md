@@ -89,17 +89,17 @@ You can clone this section, and add a coma to make a second connection.
           {
             "Server1":
             {
-              ...
+              "...": "restofconfig"
               "stayalive": "",
               "stayalive_delay": "20"
             },
             "Server2":
             {
               "server": "irc.my.net",
-              ...
+              "...": "restofconfig"
             }
           },
-          ...
+          "...": "restofconfig"
 }
 '''
 
