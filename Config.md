@@ -53,18 +53,24 @@ On first run this file is created with default settings:
 ```
 
 ## Options
+
 ### Connections
+
 Required:
+
     * server: The serer to connect to (irc.esper.net)
     * nick: The name of the bot (MyNewCloudBot)
     * channels: A list of channels to join (#cloudbot)
     * command_prefix: The prefix before bot commands (.)
 
 Optional:
+
     * port: The port to connect to (6667) The port to connect to.
     * user: The bot's username (cloudbot)
     * realname: Real name for whois (CloudBot - http://git.io/cloudbot)
     * server_password: Server password (None)
+    * invitejoin: Join channels on invite (True)
+    * autorejoin: Rejoin channels on kick (False)
     * ssl: Enable/disable SSL (False)
     * ignore_cert: Verify SSL certificate (True)
     * nickserv_name: Name of network NickServ (nickserv)
