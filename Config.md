@@ -83,7 +83,7 @@ An array of text, containing the names of plugins you do not want to use
 
 An array of text, containing the names of commands you do not want to use
 
-### Api Keys
+### API Keys
 
 A collection of various API keys to be used with various plugins
 
