@@ -58,7 +58,7 @@ On first run this file is created with default settings:
 
 #### Required:
 
-* server: The serer to connect to (irc.esper.net)
+* server: The server to connect to (irc.esper.net)
 * nick: The name of the bot (MyNewCloudBot)
 * channels: A list of channels to join (#cloudbot)
 * command_prefix: The prefix before bot commands (.)
