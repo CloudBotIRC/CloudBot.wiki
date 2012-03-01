@@ -21,8 +21,8 @@ On first run this file is created with default settings:
               "invitejoin": true,
               "autorejoin": false,
               "command_prefix": ".",
-              "stayalive": "",
-              "stayalive_delay": "20"
+              "stayalive": false,
+              "stayalive_delay": 20
             }
           },
           "disabled_plugins": [],
