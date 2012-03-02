@@ -39,9 +39,12 @@ On first run this file is created with default settings:
             "mc_user": "INSERT MINECRAFT USERNAME HERE",
             "mc_pass": "INSERT MINECRAFT PASSWORD HERE"
           },
-          "wrapper":
+          "plugins":
           {
-            "backend": "daemon"
+            "factoids":
+            {
+              "prefix": false
+            }
           },
           "censored_strings":
           [
@@ -116,8 +119,9 @@ An array of text, containing the names of commands you do not want to use
 
 A collection of various API keys to be used with various plugins
 
-### Wrapper
-Settings for the wrapper
+### Plugins
+
+A collection of settings to be used with various plugins
 
 #### Required
 
