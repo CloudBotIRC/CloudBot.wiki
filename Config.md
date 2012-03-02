@@ -123,9 +123,9 @@ A collection of various API keys to be used with various plugins
 
 A collection of settings to be used with various plugins
 
-#### Required
+#### Factoids
 
-* backend: screen/daemon, used to choose the command used to background the bot (daemon)
+* prefix: Display a prefix ([factoidname]: ) when saying a factiod (False)
 
 ### Censored Strings
 
