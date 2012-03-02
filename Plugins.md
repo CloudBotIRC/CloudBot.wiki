@@ -55,7 +55,7 @@ Commands respond to abbreviated forms: a command named "`dictionary`" will be in
 
 When `@hook.command` is used without arguments, the command name is set to the function name. When given an argument, it is used as the command name. This allows one function to respond to multiple commands:
 
-The first argument, inp, will be the text that occurs after the command. (e.g., "bar" in ".foo bar").
+The first argument, inp, will be the text that occurs after the command. (e.g., "bar" in ".foo bar").  You can split this  with `inp.split(" ")`.
 
 ```py
 from util import hook
@@ -74,7 +74,7 @@ Users can invoke this function with either "`.hello`" or "`.hi`".
 `@hook.regex`
 `@hook.regex(myregex)`
 
-Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. It will attempt to match the regex on all inputs; if so, the hooked function will be called with the match object.
+Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. It will attempt to match the regex on all inputs (PRIVMSG, NICK changes, NOTICES, etc); if so, the hooked function will be called with the match object.
 
 ### @hook.event 
 
@@ -91,9 +91,7 @@ Some useful events to hook onto are:
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]; I don't know what it's like for NICK or other 'commands'.
 
-In addition to the standard argument, plugins can take other arguments; db is
-the database object; input corresponds to the triggering line of text, and bot
-is the bot itself.
+In addition to the standard argument, plugins can take other arguments; db is the database object; input corresponds to the triggering line of text, and bot is the bot itself.
 
 ## misc:
 
@@ -105,7 +103,7 @@ is the bot itself.
 * raw: string, the raw full line that was sent  
 * re: the result of doing re.match(hook, msg)  
 
-### objects:
+### common commands:
 
 * say(msg): obvious (Luke! Want to dance?)
 * me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
