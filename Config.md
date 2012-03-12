@@ -129,8 +129,8 @@ A collection of settings to be used with various plugins
 
 ### Censored Strings
 
-A collection of phrases that will be stared out (***) in the output
+A collection of phrases that will be censored ([censored]) in the output
 
 ### Admins
 
-A comma-separated list of bot admins
+A comma-separated list of bot admins (can be nick, or hostname)
