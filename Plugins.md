@@ -68,6 +68,17 @@ def hello(inp):
 
 Users can invoke this function with either "`.hello`" or "`.hi`".
 
+If a plugin does not take arguments, or arguments are optional, add `autohelp=False` to avoid the automatic help message. ie:
+
+```py
+@hook.command('hi', autohelp=False)
+```
+
+If a plugin should only work for admins, add `adminonly=True` to restrict it. ie:
+
+```py
+@hook.command('hi', adminonly=True)
+```
 
 ### @hook.regex 
 
