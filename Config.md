@@ -1,6 +1,6 @@
 # Configuration
 
-CloudBot uses a JSON-formatted configuration file to hold settings, named **config**
+CloudBot uses a JSON-formatted configuration file to hold settings, named **config**.
 
 ## Default Config
 
@@ -51,7 +51,7 @@ On first run this file is created with default settings:
             "mypass",
             "mysecret"
           ],
-          "admins": ["myname"]
+          "admins": ["myname@myhost"]
 }
 ```
 
@@ -133,4 +133,4 @@ A collection of phrases that will be censored ([censored]) in the output
 
 ### Admins
 
-A comma-separated list of bot admins (can be nick, or hostname)
+A comma-separated list of bot admins (user@host)
