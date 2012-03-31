@@ -125,7 +125,7 @@ A collection of settings to be used with various plugins
 
 #### Factoids
 
-* prefix: Display a prefix ([factoidname]: ) when saying a factiod (False)
+* prefix: Display a prefix ([factoidname]: ) when saying a factoid (False)
 
 ### Censored Strings
 
