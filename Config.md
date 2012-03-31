@@ -93,8 +93,8 @@ You can clone this section, and add a coma to make a second connection.
             "Server1":
             {
               ...
-              "stayalive": "",
-              "stayalive_delay": "20"
+              "stayalive": false,
+              "stayalive_delay": 20
             },
             "Server2":
             {
