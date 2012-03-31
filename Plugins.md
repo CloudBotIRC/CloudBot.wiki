@@ -2,7 +2,7 @@
 
 Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
 
-(We'd also love it if you helped give back to this project! Send us your custom plugins for inclusion!)
+(We'd also love it if you helped give back to CloudBot! Send us your custom plugins for inclusion!)
 
 ## Learning by example
 
@@ -49,7 +49,7 @@ All plugins need to 'from util import hook' if they want to be callable.
 `@hook.command`
 `@hook.command(mycommand)`
 
-Commands run when the beginning of a normal chat line matches one of `.command`, `botnick: command`, or `botnick, command`, where `command` is the command name, and `botnick` is the bot's nick on the server.
+Commands run when the beginning of a normal chat line matches one of `.command`, `botnick: command`, `botnick; command`, or `botnick, command`, where `command` is the command name, and `botnick` is the bot's nick on the server.
 
 Commands respond to abbreviated forms: a command named "`dictionary`" will be invoked on both "`.dictionary`" and "`.dict`". If an abbreviated command is ambiguous, the bot will return with a list of possibilities: given commands "`dictionary`" and "`dice`", attempting to run command "`.di`" will make the bot say "`did you mean dictionary or dice?`".
 
