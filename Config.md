@@ -133,7 +133,7 @@ A collection of settings to be used with various plugins
 
 #### Ignore
 
-* ignored: A list of ignored users ([])
+* ignored: A list of ignored channels/nicks/hosts ([])
 
 ### Censored Strings
 
