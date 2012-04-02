@@ -86,7 +86,7 @@ On first run this file is created with default settings:
 * stayalive: Ping the server on a timer (False)
 * stayalive_delay: Timer delay for stayalive (20)
 
-#### Multiple Connections
+##### Multiple Connections
 
 You can clone this section, and add a coma to make a second connection.
 
