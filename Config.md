@@ -44,6 +44,10 @@ On first run this file is created with default settings:
             "factoids":
             {
               "prefix": false
+            },
+            "ignore":
+            {
+              "ignored": []
             }
           },
           "censored_strings":
@@ -51,7 +55,7 @@ On first run this file is created with default settings:
             "mypass",
             "mysecret"
           ],
-          "admins": ["myname@myhost"]
+          "admins": ["myuser@myhost", "mynick"]
 }
 ```
 
@@ -127,10 +131,14 @@ A collection of settings to be used with various plugins
 
 * prefix: Display a prefix ([factoidname]: ) when saying a factoid (False)
 
+#### Ignore
+
+* ignored: A list of ignored users ([])
+
 ### Censored Strings
 
 A collection of phrases that will be censored ([censored]) in the output
 
 ### Admins
 
-A comma-separated list of bot admins (user@host)
+A comma-separated list of bot admins (user@host, nick)
