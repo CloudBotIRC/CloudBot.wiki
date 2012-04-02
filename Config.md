@@ -72,7 +72,7 @@ On first run this file is created with default settings:
 
 #### Optional:
 
-* port: The port to connect to (6667) The port to connect to.
+* port: The port to connect to (6667)
 * user: The bot's username (cloudbot)
 * realname: Real name for whois (CloudBot - http://git.io/cloudbot)
 * server_password: Server password (None)
