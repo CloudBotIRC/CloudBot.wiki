@@ -125,7 +125,8 @@ In addition to the standard argument, plugins can take other arguments; db is th
 * (other irc commands, like mode, topic, etc)  
 
 In order to use these, you must pass them as a `Nonetype` argument to your command, like so:
-```python
+```py
+from util import hook
 @hook.command
 def say_something(inp, say=None, me=None)
     me("is going to say something")
