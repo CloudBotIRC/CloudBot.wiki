@@ -133,3 +133,7 @@ def say_something(inp, say=None, me=None)
     me("is going to say something")
     say(inp)
 ```
+
+## Getting Help
+
+If you need help with anything on this page, head on over to [#CloudBot](irc://irc.esper.net/cloudbot)!
