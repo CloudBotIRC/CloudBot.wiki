@@ -145,4 +145,4 @@ A comma-separated list of bot admins (user@host, nick)
 
 ## Getting Help
 
-If you need help with anything on this page, head on over to [#CloudBot](irc://irc.esper.net/cloudbot)
+If you need help with anything on this page, head on over to [#CloudBot](irc://irc.esper.net/cloudbot)!
