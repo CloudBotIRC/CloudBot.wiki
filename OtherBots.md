@@ -3,7 +3,9 @@
 Other bots we should *'borrow'* ideas from:
 
 ## [phenny](http://inamidst.com/phenny/)
-* inspiration for skybot, too much magic and not easy enough to change
+* inspiration for skybot
+* too much magic
+* not easy enough to change
 
 ## [supybot](http://supybot.com/)
 * horribly bloated plugin structure, each plugin has its own directory and 4 files (unit testing for plugins, what?)
