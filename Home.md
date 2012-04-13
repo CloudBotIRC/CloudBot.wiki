@@ -4,8 +4,8 @@ Welcome to the wiki for Cloudbot, the open source, easy to use Python IRC bot!
 
 ## Important Pages
 
-* [Config](http://git.io/cloudbotircconfig)
-* [Plugins](http://git.io/cloudbotircplugins)
+* [Configuration](http://git.io/cloudbotircconfig)
+* [Writing Plugins](http://git.io/cloudbotircplugins)
 
 ## Other
 
