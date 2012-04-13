@@ -26,6 +26,8 @@ def echo(inp):
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", "MyNewCloudBot; echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
+It is important to note that any output a command returns will be reply()ed back to the user who triggered the command.
+
 CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
 
 The decorators found in util/hook.py mark functions as plugins of various types. hook.command marks a function as a command, with the command name defaulting to the function name.
@@ -122,3 +124,10 @@ In addition to the standard argument, plugins can take other arguments; db is th
 * msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
 * (other irc commands, like mode, topic, etc)  
 
+In order to use these, you must pass them as a `Nonetype` argument to your command, like so:
+```python
+@hook.command
+def say_something(inp, say=None, me=None)
+    me("is going to say something")
+    say(inp)
+```
