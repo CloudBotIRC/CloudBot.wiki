@@ -127,11 +127,11 @@ A collection of various API keys to be used with various plugins
 
 A collection of settings to be used with various plugins
 
-#### Factoids
+##### Factoids
 
 * prefix: Display a prefix ([factoidname]: ) when saying a factoid (False)
 
-#### Ignore
+##### Ignore
 
 * ignored: A list of ignored channels/nicks/hosts ([])
 
