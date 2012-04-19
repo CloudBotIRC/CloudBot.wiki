@@ -118,7 +118,7 @@ These arguments are shared by functions of all hook types:
 
 * say(msg): obvious (Luke! Want to dance?)
 * me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
-* reply(msg): say("("input.nick + ") " + msg) ((**Luke**) That was fun!)  
+* reply(msg): makes the bot say something with the name of the user who triggered the hook ((**Luke**) That was fun!) )
 * msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
 * (other irc commands, like mode, topic, etc)  
 
@@ -127,8 +127,8 @@ In order to use these, you must pass them as a `Nonetype` argument to your comma
 ```py
 from util import hook
 @hook.command
-def say_something(inp, say=None, me=None)
-    me("is going to say something")
+def say_something(inp, say=None, me=None, nick=None)
+    me("is going to say something that " + nick + " told me to say!")
     say(inp)
 ```
 
