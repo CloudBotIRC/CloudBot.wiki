@@ -34,7 +34,7 @@ The decorators found in util/hook.py mark functions as plugins of various types.
 
 ## Plugin hooks
 
-There are four types of plugins: commands, regexes, events, and sieves. 
+There are four types of pluginsh: commands, regexes, events, and sieves. 
 
 Commands and regexes activate on normal lines of chat (PRIVMSGs).
 
@@ -90,7 +90,7 @@ Takes an argument corresponding to the regex string (not the compiled regex), fo
 `@hook.event`
 `@hook.event(myevent)`
 
-Hooks onto a raw IRC command. When the bot receives this command, it triggers the hook. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. To hook all IRC activity use '*'.
+Event hooks are called whenever a specific IRC command is issued. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. Using '*' ad the argument will hook all IRC activity.
 
 Some useful events to hook onto are:
 
