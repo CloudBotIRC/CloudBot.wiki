@@ -25,9 +25,9 @@ def echo(inp):
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", "MyNewCloudBot; echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
-It is important to note that any output a command returns will be reply()ed back to the user who triggered the command.
+It is important to note that any output a command **return**s will be printed in the channel the command was used in.
 
-CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
+CloudBot continually scans the `./plugins` directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin. If it is, the plugin is loaded.
 
 The decorators found in util/hook.py mark functions as plugins of various types.
 
@@ -38,8 +38,6 @@ There are four types of plugin hooks: commands, regexes, events, and sieves. The
 All plugins need to 'from util import hook' if they want to be callable.
 
 There is also a secondary hook decorator: **@hook.singlethread**. It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
-
-(plugins are located in ./plugins/)
 
 ### @hook.command
 
