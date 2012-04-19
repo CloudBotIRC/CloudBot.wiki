@@ -30,9 +30,9 @@ It is important to note that any output a command returns will be reply()ed back
 
 CloudBot continually scans the plugins directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin.
 
-The decorators found in util/hook.py mark functions as plugins of various types. hook.command marks a function as a command, with the command name defaulting to the function name.
+The decorators found in util/hook.py mark functions as plugins of various types.
 
-## Plugin Types
+## Plugin hooks
 
 There are four types of plugins: commands, regexes, events, and sieves. 
 
@@ -43,6 +43,8 @@ Events activate on IRC commands (PRIVMSG, KICK, INVITE, ...).
 Sieves can prevent commands, regexes, and events from running. Commands could be tagged as admin-only, and then a sieve would verify that the user invoking the command has the necessary privileges.
 
 All plugins need to 'from util import hook' if they want to be callable.
+
+There is also a secondary hook decorator: **@hook.singlethread**. It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
 
 (plugins are located in plugins/)
 
@@ -108,15 +110,19 @@ In addition to the standard argument, plugins can take other arguments; db is th
 
 ## misc:
 
-### attributes of input:
+### useful arguments:
 
-* nick: string, the nickname of whoever sent the message  
-* channel: string, the channel the message was sent on. Equal to nick if it's a private message.  
-* msg: string, the line that was sent  
-* raw: string, the raw full line that was sent  
-* re: the result of doing re.match(hook, msg)  
+These arguments are shared by functions of all hook types:
+* nick -- string, the nickname of whoever sent the message.
+* channel -- string, the channel the message was sent on. Equal to nick if it's a private message.
+* msg -- string, the line that was sent.
+* raw -- string, the raw full line that was sent.
+* re -- the result of doing re.match(hook, msg).
+* bot -- the running bot object.
+* db -- the database connection object.
+* input -- the triggering line of text
 
-### common commands:
+### useful functions:
 
 * say(msg): obvious (Luke! Want to dance?)
 * me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
