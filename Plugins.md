@@ -78,12 +78,6 @@ If a plugin does not take arguments, or arguments are optional, add `autohelp=Fa
 @hook.command('hi', autohelp=False)
 ```
 
-If a plugin should only work for admins, add `adminonly=True` to restrict it. ie:
-
-```py
-@hook.command('hi', adminonly=True)
-```
-
 ### @hook.regex 
 
 `@hook.regex`
@@ -110,9 +104,16 @@ In addition to the standard argument, plugins can take other arguments; db is th
 
 ## misc:
 
+If a hook should only work for admins, add `adminonly=True` to restrict it. ie:
+
+```py
+@hook.command('hi', adminonly=True)
+```
+
 ### useful arguments:
 
 These arguments are shared by functions of all hook types:
+
 * nick -- string, the nickname of whoever sent the message.
 * channel -- string, the channel the message was sent on. Equal to nick if it's a private message.
 * msg -- string, the line that was sent.
