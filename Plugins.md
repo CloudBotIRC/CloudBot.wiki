@@ -130,6 +130,8 @@ def say_something(inp, say=None, me=None, nick=None)
     say(inp)
 ```
 
+(these must me used as arguments to the plugin, not the hook itself)
+
 ## Getting Help
 
 If you need help with anything on this page, head on over to [#CloudBot](irc://irc.esper.net/cloudbot)!
