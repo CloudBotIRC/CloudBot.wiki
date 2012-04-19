@@ -25,7 +25,7 @@ def echo(inp):
 
 This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", "MyNewCloudBot; echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
 
-It is important to note that any output a command **return**s will be printed in the channel the command was used in.
+It is important to note that any output a command **return**s will be printed in the channel the command was used in. Of course, you don't need to use return as you can just use one of the functions detailed near the bottom of this page.
 
 CloudBot continually scans the `./plugins` directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin. If it is, the plugin is loaded.
 
