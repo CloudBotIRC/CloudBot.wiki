@@ -13,8 +13,7 @@ from util import hook
 
 @hook.command
 def echo(inp):
-    msg = inp + inp
-    return msg
+    return inp + inp
 ```
 ### usage:
 ```
@@ -99,8 +98,6 @@ Some useful events to hook onto are:
 * NICK - called when a user changes nick
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]; I don't know what it's like for NICK or other 'commands'.
-
-In addition to the standard argument, plugins can take other arguments; db is the database object; input corresponds to the triggering line of text, and bot is the bot itself.
 
 ## misc:
 
