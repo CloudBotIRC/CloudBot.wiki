@@ -33,19 +33,13 @@ The decorators found in util/hook.py mark functions as plugins of various types.
 
 ## Plugin hooks
 
-There are four types of pluginsh: commands, regexes, events, and sieves. 
-
-Commands and regexes activate on normal lines of chat (PRIVMSGs).
-
-Events activate on IRC commands (PRIVMSG, KICK, INVITE, ...).
-
-Sieves can prevent commands, regexes, and events from running. Commands could be tagged as admin-only, and then a sieve would verify that the user invoking the command has the necessary privileges.
+There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in util/hook.py.
 
 All plugins need to 'from util import hook' if they want to be callable.
 
 There is also a secondary hook decorator: **@hook.singlethread**. It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
 
-(plugins are located in plugins/)
+(plugins are located in ./plugins/)
 
 ### @hook.command
 
