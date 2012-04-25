@@ -131,6 +131,14 @@ def say_something(inp, say=None, me=None, nick=None)
     say(inp)
 ```
 
+### usage:
+
+```
+<Luke> .say_something I like cake :D
+* MyNewCloudBot is going to say something that Luke told him to say!
+<MyNewCloudBot> I like cake :D
+```
+
 (these must me used as arguments to the plugin, not the hook itself)
 
 ## Getting Help
