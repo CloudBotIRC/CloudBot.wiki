@@ -35,7 +35,7 @@ The decorators found in util/hook.py mark functions as plugins of various types.
 
 There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in util/hook.py.
 
-All plugins need to 'from util import hook' if they want to be callable.
+All plugins need 'from util import hook' if they want to be callable.
 
 There is also a secondary hook decorator: **@hook.singlethread**. It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
 
@@ -74,26 +74,27 @@ If a plugin does not take arguments, or arguments are optional, add `autohelp=Fa
 `@hook.regex`
 `@hook.regex(myregex)`
 
-Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. It will attempt to match the regex on all inputs (PRIVMSG, NICK changes, NOTICES, etc); if so, the hooked function will be called with the match object.
+Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. Each line of chat is matched against the provided regex pattern; if  it finds a matc, the hooked function will be called with the match object.
 
 ### @hook.event 
 
 `@hook.event`
 `@hook.event(myevent)`
 
-Event hooks are called whenever a specific IRC command is issued. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. Using '*' ad the argument will hook all IRC activity.
+Event hooks are called whenever a specific IRC command is issued. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. Using '*' as the argument will hook all IRC activity.
 
 Some useful events to hook onto are:
 
 * PRIVMSG - called when a user speaks
 * KICK - called when a user is kicked
 * NICK - called when a user changes nick
+* 004 - called when the bot is connected to the network and ready to accept input
 
-The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of command is used will be added soon.
+The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of event return will be added soon.
 
-## misc:
+## More hook info:
 
-If a hook should only work for admins, add `adminonly=True` to restrict it. ie:
+If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
 
 ```py
 @hook.command('hi', adminonly=True)
