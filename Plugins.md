@@ -63,12 +63,6 @@ def hello(inp):
 
 Users can invoke this function with either "`.hello`" or "`.hi`".
 
-If a plugin does not take arguments, or arguments are optional, add `autohelp=False` to avoid the automatic help message. ie:
-
-```py
-@hook.command('hi', autohelp=False)
-```
-
 ### @hook.regex 
 
 `@hook.regex(myregex)`
@@ -92,13 +86,13 @@ The first argument returned for 'PRIVMSG' be a two-element list of the form ["#c
 
 ## More hook info:
 
-If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
+* If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
 
 ```py
 @hook.command('hi', adminonly=True)
 ```
 
-If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
+* If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
 
 ```py
 @hook.command('hi', autohelp=True)
