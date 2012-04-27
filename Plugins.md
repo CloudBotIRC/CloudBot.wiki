@@ -100,18 +100,25 @@ If a hook should only work for admins, add `adminonly=True` to the hook (not the
 @hook.command('hi', adminonly=True)
 ```
 
+If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
+
+```py
+@hook.command('hi', autohelp=True)
+```
+
 ### useful arguments:
 
 These arguments are shared by functions of all hook types:
 
+* inp -- the command arguments.
 * nick -- string, the nickname of whoever sent the message.
 * channel -- string, the channel the message was sent on. Equal to nick if it's a private message.
 * msg -- string, the line that was sent.
 * raw -- string, the raw full line that was sent.
 * re -- the result of doing re.match(hook, msg).
+* input -- the triggering line of text.
 * bot -- the running bot object.
 * db -- the database connection object.
-* input -- the triggering line of text
 
 ### useful functions:
 
@@ -134,9 +141,9 @@ def say_something(inp, say=None, me=None, nick=None)
 ### usage:
 
 ```
-<Luke> .say_something I like cake :D
+<Luke> .say_something I love to dance! :D
 * MyNewCloudBot is going to say something that Luke told him to say!
-<MyNewCloudBot> I like cake :D
+<MyNewCloudBot> I love to dance! :D
 ```
 
 (these must me used as arguments to the plugin, not the hook itself)
