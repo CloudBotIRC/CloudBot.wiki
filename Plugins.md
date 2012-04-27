@@ -71,14 +71,12 @@ If a plugin does not take arguments, or arguments are optional, add `autohelp=Fa
 
 ### @hook.regex 
 
-`@hook.regex`
 `@hook.regex(myregex)`
 
 Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. Each line of chat is matched against the provided regex pattern; if  it finds a matc, the hooked function will be called with the match object.
 
 ### @hook.event 
 
-`@hook.event`
 `@hook.event(myevent)`
 
 Event hooks are called whenever a specific IRC command is issued. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. Using '*' as the argument will hook all IRC activity.
