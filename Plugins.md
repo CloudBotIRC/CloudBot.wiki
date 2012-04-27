@@ -61,7 +61,7 @@ def hello(inp):
     return "Hey there!"
 ```
 
-Users can invoke this function with either "`.hello`" or "`.hi`".
+Users can invoke this function with either "`.hello`" or "`.hi`" (Note that they will have to add (junk) arguments, for a way to fix this, please see the "advanced hook types" section).
 
 ### @hook.regex 
 
