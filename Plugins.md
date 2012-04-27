@@ -37,8 +37,6 @@ There are four types of plugin hooks: commands, regexes, events, and sieves. The
 
 All plugins need 'from util import hook' if they want to be callable.
 
-There is also a secondary hook decorator: **@hook.singlethread**. It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
-
 ### @hook.command
 
 `@hook.command`
@@ -61,7 +59,7 @@ def hello(inp):
     return "Hey there!"
 ```
 
-Users can invoke this function with either "`.hello`" or "`.hi`" (Note that they will have to add (junk) arguments, for a way to fix this, please see the "advanced hook types" section).
+Users can invoke this function with either "`.hello`" or "`.hi`" (note that they will have to add (junk) arguments, for a way to fix this, please see the "advanced hook types" section).
 
 ### @hook.regex 
 
@@ -128,13 +126,20 @@ def say_something(inp, say=None, me=None, nick=None)
 
 ### advanced hook types:
 
-* If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
+The `@hook.singlethread` hook is a secondary hook, used to mark a section of code to run on its own thread (not that the existing database connection will be unusable).
+
+```py
+@hook.singlethread
+@hook.command('hi', adminonly=True)
+```
+
+For hooks that should only work for admins, add `adminonly=True` to the hook (not the function). ie:
 
 ```py
 @hook.command('hi', adminonly=True)
 ```
 
-* If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
+If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
 
 ```py
 @hook.command('hi', autohelp=True)
