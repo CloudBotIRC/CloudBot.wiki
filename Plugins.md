@@ -84,20 +84,6 @@ Some useful events to hook onto are:
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of event return will be added soon.
 
-## More hook info:
-
-* If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
-
-```py
-@hook.command('hi', adminonly=True)
-```
-
-* If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
-
-```py
-@hook.command('hi', autohelp=True)
-```
-
 ### useful arguments:
 
 These arguments are shared by functions of all hook types:
@@ -120,6 +106,8 @@ These arguments are shared by functions of all hook types:
 * msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
 * (other irc commands, like mode, topic, etc)  
 
+#### usage:
+
 In order to use these, you must pass them as a `Nonetype` argument to your command, like so:
 
 ```py
@@ -130,8 +118,6 @@ def say_something(inp, say=None, me=None, nick=None)
     say(inp)
 ```
 
-### usage:
-
 ```
 <Luke> .say_something I love to dance! :D
 * MyNewCloudBot is going to say something that Luke told him to say!
@@ -139,6 +125,20 @@ def say_something(inp, say=None, me=None, nick=None)
 ```
 
 (these must me used as arguments to the plugin, not the hook itself)
+
+### advanced hook types:
+
+* If a hook should only work for admins, add `adminonly=True` to the hook (not the function) to restrict it. ie:
+
+```py
+@hook.command('hi', adminonly=True)
+```
+
+* If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
+
+```py
+@hook.command('hi', autohelp=True)
+```
 
 ## Getting Help
 
