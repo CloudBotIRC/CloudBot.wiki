@@ -18,11 +18,9 @@ On first run this file is created with default settings:
               "realname": "CloudBot - http://git.io/cloudbot",
               "nickserv_password": "",
               "channels": ["#cloudbot"],
-              "invitejoin": true,
-              "autorejoin": false,
-              "command_prefix": ".",
-              "stayalive": false,
-              "stayalive_delay": 20
+              "invite_join": true,
+              "auto_rejoin": false,
+              "command_prefix": "."
             }
           },
           "disabled_plugins": [],
