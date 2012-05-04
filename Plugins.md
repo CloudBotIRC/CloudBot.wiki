@@ -82,6 +82,27 @@ Some useful events to hook onto are:
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of event return will be added soon.
 
+> Needs to be expanded
+
+### @hook.sieve
+`@hook.sieve(bot, input, func, type, args)`
+
+Allows you filter or cancel different actions.
+
+To cancel a action, `return None`.
+
+> Needs to be expanded
+
+### @hook.singlethread
+`@hook.singlethread`
+
+This is a secondary hook, used to mark a section of code to run on its own thread (not that the existing database connection will be unusable).
+
+```py
+@hook.singlethread
+@hook.command('hi', adminonly=True)
+```
+
 ### useful arguments:
 
 These arguments are shared by functions of all hook types:
@@ -125,13 +146,6 @@ def say_something(inp, say=None, me=None, nick=None)
 (these must me used as arguments to the plugin, not the hook itself)
 
 ### advanced hook types:
-
-The `@hook.singlethread` hook is a secondary hook, used to mark a section of code to run on its own thread (not that the existing database connection will be unusable).
-
-```py
-@hook.singlethread
-@hook.command('hi', adminonly=True)
-```
 
 For hooks that should only work for admins, add `adminonly=True` to the hook (not the function). ie:
 
