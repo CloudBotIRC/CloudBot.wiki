@@ -127,7 +127,7 @@ These arguments are shared by functions of all hook types:
 
 #### usage:
 
-In order to use these, you must pass them as a `Nonetype` argument to your command, like so:
+In order to use these, you must pass them as a `Nonetype` argument to your function, like so:
 
 ```py
 from util import hook
