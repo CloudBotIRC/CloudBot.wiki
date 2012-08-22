@@ -33,9 +33,13 @@ The decorators found in util/hook.py mark functions as plugins of various types.
 
 ## Plugin hooks
 
-There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in util/hook.py.
+There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in 'util/hook.py'.
 
 All plugins need 'from util import hook' if they want to be callable.
+
+There is also a secondary hook type: '@hook.singlethread'
+
+It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
 
 ### Command Hook
 
@@ -103,7 +107,7 @@ This is a secondary hook, used to tell a hook to run on its own thread. (not tha
 @hook.command('hi', adminonly=True)
 ```
 
-### shared arguments:
+### Shared Arguments:
 
 These arguments are shared by functions of all hook types:
 
