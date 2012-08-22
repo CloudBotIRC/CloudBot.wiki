@@ -2,7 +2,9 @@
 
 Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
 
-(We'd also love it if you helped give back to CloudBot! Send us your custom plugins for inclusion!)
+If you have any trouble understanding the guide, come chat with us in the #CloudBot IRC channel on irc.epser.net.
+
+(We'd also love it if you helped give back to CloudBot! Send us your custom plugins for inclusion :])
 
 ## Learning by example
 
@@ -34,8 +36,6 @@ The decorators found in util/hook.py mark functions as plugins of various types.
 ## Plugin hooks
 
 There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in 'util/hook.py'.
-
-All plugins need 'from util import hook' if they want to be callable.
 
 There is also a secondary hook type: '@hook.singlethread'
 
