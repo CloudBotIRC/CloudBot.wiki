@@ -28,10 +28,7 @@ On first run this file is created with default settings:
           "acls": {},
           "api_keys":
           {
-            "geoip": "INSERT API KEY FROM ipinfodb.com HERE",
             "tvdb": "INSERT API KEY FROM thetvdb.com HERE",
-            "bitly_user": "INSERT USERNAME FROM bitly.com HERE",
-            "bitly_api": "INSERT API KEY FROM bitly.com HERE",
             "wolframalpha": "INSERT API KEY FROM wolframalpha.com HERE",
             "lastfm": "INSERT API KEY FROM lastfm HERE",
             "mc_user": "INSERT minecraft USERNAME HERE",
