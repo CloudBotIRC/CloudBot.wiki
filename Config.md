@@ -71,15 +71,14 @@ On first run this file is created with default settings:
 * user: The bot's username (cloudbot)
 * realname: Real name for whois (CloudBot - http://git.io/cloudbot)
 * server_password: Server password (None)
-* invitejoin: Join channels on invite (True)
-* autorejoin: Rejoin channels on kick (False)
+* invite_join: Join channels on invite (True)
+* auto_rejoin: Rejoin channels on kick (False)
 * ssl: Enable/disable SSL (False)
 * ignore_cert: Verify SSL certificate (True)
 * nickserv_name: Name of network NickServ (nickserv)
 * nickserv_command: Command used to identify to NickServ (IDENTIFY %S)
 * nickserv_password: NickServ password (None)
-* stayalive: Ping the server on a timer (False)
-* stayalive_delay: Timer delay for stayalive (20)
+* keep_alive: Ping the server on a timer (False)
 
 ##### Multiple Connections
 
