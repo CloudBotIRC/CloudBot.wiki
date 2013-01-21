@@ -100,7 +100,7 @@ To cancel a action, `return None`.
 ### Secondary Hook: Singlethread
 `@hook.singlethread`
 
-This is a secondary hook, used to tell a hook to run on its own thread. (not that the existing database connection will be unusable).
+This is a secondary hook, used to tell a hook to run on its own thread. (note that the existing database connection will be unusable).
 
 ```py
 @hook.singlethread
