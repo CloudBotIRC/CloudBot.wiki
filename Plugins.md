@@ -143,7 +143,7 @@ def say_something(inp, say=None, me=None, nick=None)
 
 ```
 <Luke> .say_something I love to dance! :D
-* MyNewCloudBot is going to say something that Luke told him to say!
+* MyNewCloudBot is going to say something that Luke told it to say!
 <MyNewCloudBot> I love to dance! :D
 ```
 
