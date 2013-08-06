@@ -8,49 +8,63 @@ On first run this file is created with default settings:
 
 ```json
 {
-          "connections":
-          {
-            "EsperNet":
-            {
-              "server": "irc.esper.net",
-              "nick": "MyNewCloudBot",
-              "user": "cloudbot",
-              "realname": "CloudBot - http://git.io/cloudbot",
-              "nickserv_password": "",
-              "channels": ["#cloudbot"],
-              "invite_join": true,
-              "auto_rejoin": false,
-              "command_prefix": "."
-            }
-          },
-          "disabled_plugins": [],
-          "disabled_commands": [],
-          "acls": {},
-          "api_keys":
-          {
-            "tvdb": "INSERT API KEY FROM thetvdb.com HERE",
-            "wolframalpha": "INSERT API KEY FROM wolframalpha.com HERE",
-            "lastfm": "INSERT API KEY FROM lastfm HERE",
-            "mc_user": "INSERT minecraft USERNAME HERE",
-            "mc_pass": "INSERT minecraft PASSWORD HERE"
-          },
-          "plugins":
-          {
-            "factoids":
-            {
-              "prefix": false
-            },
-            "ignore":
-            {
-              "ignored": []
-            }
-          },
-          "censored_strings":
-          [
-            "mypass",
-            "mysecret"
-          ],
-          "admins": ["myuser@myhost", "mynick"]
+  "connections":
+  {
+    "esper":
+    {
+      "server": "irc.esper.net",
+      "nick": "MyCloudBot",
+      "user": "cloudbot",
+      "realname": "CloudBot - http://git.io/cloudbotirc",
+      "nickserv_password": "",
+      "channels": ["#cloudbot", "#cloudbot2"],
+      "invite_join": true,
+      "auto_rejoin": false,
+      "command_prefix": "."
+    }
+  },
+  "disabled_plugins": [],
+  "disabled_commands": [],
+  "acls": {},
+  "api_keys":
+  {
+    "tvdb": "",
+    "wolframalpha": "",
+    "lastfm": "",
+    "rottentomatoes": "",
+    "soundcloud": "",
+    "twitter_consumer_key": "",
+    "twitter_consumer_secret": "",
+    "twitter_access_token": "",
+    "twitter_access_secret": "",
+    "wunderground": ""
+  },
+  "permissions": {
+    "admins": {
+      "perms": ["addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
+      "users": ["examplea!user@example.com", "exampleb!user@example.com"]
+    },
+    "moderators": {
+      "perms": ["addfactoid", "delfactoid", "ignore"],
+      "users": ["examplec!user@example.com"]
+    }
+  },
+  "plugins":
+  {
+    "factoids":
+    {
+      "prefix": false
+    },
+    "ignore":
+    {
+      "ignored": []
+    }
+  },
+  "censored_strings":
+  [
+    "mypass",
+    "mysecret"
+  ]
 }
 ```
 
