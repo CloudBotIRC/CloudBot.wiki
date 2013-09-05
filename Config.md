@@ -4,7 +4,7 @@ CloudBot uses a JSON-formatted configuration file to hold settings, named **conf
 
 ## Default Config
 
-On first run this file is created with default settings:
+On first run config.default should be present.  Rename it to config and modify the settings.  The default config is as follows:
 
 ```json
 {
@@ -17,6 +17,7 @@ On first run this file is created with default settings:
       "user": "cloudbot",
       "realname": "CloudBot - http://git.io/cloudbotirc",
       "nickserv_password": "",
+      "nickserv_user": "",
       "channels": ["#cloudbot", "#cloudbot2"],
       "invite_join": true,
       "auto_rejoin": false,
@@ -37,7 +38,8 @@ On first run this file is created with default settings:
     "twitter_consumer_secret": "",
     "twitter_access_token": "",
     "twitter_access_secret": "",
-    "wunderground": ""
+    "wunderground": "",
+    "googletranslate": ""
   },
   "permissions": {
     "admins": {
@@ -66,6 +68,7 @@ On first run this file is created with default settings:
     "mysecret"
   ]
 }
+
 ```
 
 ## Options
@@ -90,8 +93,9 @@ On first run this file is created with default settings:
 * ssl: Enable/disable SSL (False)
 * ignore_cert: Verify SSL certificate (True)
 * nickserv_name: Name of network NickServ (nickserv)
-* nickserv_command: Command used to identify to NickServ (IDENTIFY %S)
+* nickserv_command: Command used to identify to NickServ (IDENTIFY)
 * nickserv_password: NickServ password (None)
+* nickserv_user: Nickserv account name (None)
 * keep_alive: Ping the server on a timer (False)
 
 ##### Multiple Connections
@@ -147,9 +151,9 @@ A collection of settings to be used with various plugins
 
 A collection of phrases that will be censored ([censored]) in the output
 
-### Admins
+### Permissions
 
-A comma-separated list of bot admins (user@host, nick)
+Cloudbot uses a permission node based system.  Extrapolating from the example is straightforward.
 
 ## Getting Help
 
