@@ -7,26 +7,45 @@ CloudBot uses a JSON-formatted configuration file to hold settings, named **conf
 On first run config.default should be present.  Rename it to config and modify the settings.  The default config is as follows:
 
 ```json
+
 {
   "connections":
-  {
-    "esper":
+  [
     {
-      "server": "irc.esper.net",
-      "nick": "MyCloudBot",
+      "name": "esper",
+      "connection": {
+        "server": "irc.esper.net",
+        "port": 6667,
+        "ssl": false,
+        "ignore_cert": true
+      },
+      "nick": "MyCloueqerdBot",
       "user": "cloudbot",
-      "realname": "CloudBot - http://git.io/cloudbotirc",
-      "nickserv_password": "",
-      "nickserv_user": "",
+      "real_name": "CloudBot - http://git.io/cloudbotirc",
       "channels": ["#cloudbot", "#cloudbot2"],
-      "invite_join": true,
-      "auto_rejoin": false,
+      "disabled_plugins": [],
+      "disabled_commands": [],
+      "acls": {},
+      "nickserv": {
+        "nickserv_password": "",
+        "nickserv_user": ""
+      },
+      "permissions": {
+        "admins": {
+          "perms": ["adminonly", "addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
+          "users": ["examplea!user@example.com", "exampleb!user@example.com"]
+        },
+        "moderators": {
+          "perms": ["addfactoid", "delfactoid", "ignore"],
+          "users": ["examplec!user@example.com"]
+        }
+      },
+      "plugins": {
+
+      },
       "command_prefix": "."
     }
-  },
-  "disabled_plugins": [],
-  "disabled_commands": [],
-  "acls": {},
+  ],
   "api_keys":
   {
     "tvdb": "",
@@ -39,34 +58,12 @@ On first run config.default should be present.  Rename it to config and modify t
     "twitter_access_token": "",
     "twitter_access_secret": "",
     "wunderground": "",
-    "googletranslate": ""
+    "googletranslate": "",
+    "rdio_key": "",
+    "rdio_secret": "",
+    "steam_key": ""
   },
-  "permissions": {
-    "admins": {
-      "perms": ["addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
-      "users": ["examplea!user@example.com", "exampleb!user@example.com"]
-    },
-    "moderators": {
-      "perms": ["addfactoid", "delfactoid", "ignore"],
-      "users": ["examplec!user@example.com"]
-    }
-  },
-  "plugins":
-  {
-    "factoids":
-    {
-      "prefix": false
-    },
-    "ignore":
-    {
-      "ignored": []
-    }
-  },
-  "censored_strings":
-  [
-    "mypass",
-    "mysecret"
-  ]
+  "disabled_plugins": []
 }
 
 ```
