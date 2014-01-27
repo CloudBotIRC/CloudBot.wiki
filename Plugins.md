@@ -136,7 +136,7 @@ In order to use these, you must pass them as a `Nonetype` argument to your funct
 ```py
 from util import hook
 @hook.command
-def say_something(inp, say=None, me=None, nick=None)
+def say_something(inp, say=None, me=None, nick=None):
     me("is going to say something that " + nick + " told me to say!")
     say(inp)
 ```
