@@ -2,7 +2,7 @@
 
 Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
 
-If you have any trouble understanding the guide, come chat with us in the #CloudBot IRC channel on irc.epser.net.
+If you have any trouble understanding the guide, come chat with us in the #CloudBot IRC channel on irc.esper.net.
 
 (We'd also love it if you helped give back to CloudBot! Send us your custom plugins for inclusion :])
 
