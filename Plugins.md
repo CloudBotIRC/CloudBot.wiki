@@ -123,10 +123,10 @@ These arguments are shared by functions of all hook types:
 
 ### useful functions:
 
-* say(msg): obvious (Luke! Want to dance?)
-* me(action): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
-* reply(msg): makes the bot say something with the name of the user who triggered the hook ((**Luke**) That was fun!) )
-* msg(target, msg): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
+* message("msg"): obvious (Luke! Want to dance?)
+* action("action"): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
+* reply("msg"): makes the bot say something with the name of the user who triggered the hook ((**Luke**) That was fun!) )
+* message("msg", target="target"): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
 * (other irc commands, like mode, topic, etc)  
 
 #### usage:
@@ -136,9 +136,9 @@ In order to use these, you must pass them as a `Nonetype` argument to your funct
 ```py
 from util import hook
 @hook.command
-def say_something(inp, say=None, me=None, nick=None):
-    me("is going to say something that " + nick + " told me to say!")
-    say(inp)
+def say_something(inp, message=None, action=None, nick=None):
+    action("is going to say something that " + nick + " told me to say!")
+    message(inp)
 ```
 
 ```
