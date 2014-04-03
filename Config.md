@@ -10,42 +10,25 @@ On first run config.default should be present.  Rename it to config and modify t
 
 {
   "connections":
-  [
+  {
+    "esper":
     {
-      "name": "esper",
-      "connection": {
-        "server": "irc.esper.net",
-        "port": 6667,
-        "ssl": false,
-        "ignore_cert": true
-      },
-      "nick": "MyCloueqerdBot",
+      "server": "irc.esper.net",
+      "nick": "MyCloudBot",
       "user": "cloudbot",
-      "real_name": "CloudBot - http://git.io/cloudbotirc",
+      "realname": "CloudBot - http://git.io/cloudbotirc",
+      "mode": "",
+      "nickserv_password": "",
+      "nickserv_user": "",
       "channels": ["#cloudbot", "#cloudbot2"],
-      "disabled_plugins": [],
-      "disabled_commands": [],
-      "acls": {},
-      "nickserv": {
-        "nickserv_password": "",
-        "nickserv_user": ""
-      },
-      "permissions": {
-        "admins": {
-          "perms": ["adminonly", "addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
-          "users": ["examplea!user@example.com", "exampleb!user@example.com"]
-        },
-        "moderators": {
-          "perms": ["addfactoid", "delfactoid", "ignore"],
-          "users": ["examplec!user@example.com"]
-        }
-      },
-      "plugins": {
-
-      },
+      "invite_join": true,
+      "auto_rejoin": false,
       "command_prefix": "."
     }
-  ],
+  },
+  "disabled_plugins": [],
+  "disabled_commands": [],
+  "acls": {},
   "api_keys":
   {
     "tvdb": "",
@@ -60,10 +43,34 @@ On first run config.default should be present.  Rename it to config and modify t
     "wunderground": "",
     "googletranslate": "",
     "rdio_key": "",
-    "rdio_secret": "",
-    "steam_key": ""
+    "rdio_secret": ""
   },
-  "disabled_plugins": []
+  "permissions": {
+    "admins": {
+      "perms": ["adminonly", "addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
+      "users": ["examplea!user@example.com", "exampleb!user@example.com"]
+    },
+    "moderators": {
+      "perms": ["addfactoid", "delfactoid", "ignore"],
+      "users": ["examplec!user@example.com"]
+    }
+  },
+  "plugins":
+  {
+    "factoids":
+    {
+      "prefix": false
+    },
+    "ignore":
+    {
+      "ignored": []
+    }
+  },
+  "censored_strings":
+  [
+    "mypass",
+    "mysecret"
+  ]
 }
 
 ```
