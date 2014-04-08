@@ -86,6 +86,17 @@ Some useful events to hook onto are:
 
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of event return will be added soon.
 
+Here's an example event hook that will make the bot join two password-protected channels:
+
+```py
+from util import hook
+
+@hook.event("004")
+def onready(paramlist, conn=None):
+    conn.send("JOIN #channel1 password1")
+    conn.send("JOIN #channel2 password2")
+```
+
 > Needs to be expanded
 
 ### Sieve Hook
@@ -151,11 +162,13 @@ def say_something(inp, message=None, action=None, nick=None):
 
 ### advanced hook types:
 
-For hooks that should only work for admins, add `adminonly=True` to the hook (not the function). ie:
+For hooks that should only work for admins, add `permissions=["adminonly"]` to the hook (not the function). ie:
 
 ```py
-@hook.command('hi', adminonly=True)
+@hook.command('hi', permissions=["adminonly"])
 ```
+You can also use other permissions you make up, and add them to the config under permissions.
+
 
 If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
 
