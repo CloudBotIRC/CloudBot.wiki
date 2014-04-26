@@ -204,4 +204,4 @@ There's also a utility command that you can use to add a user to a group, which 
 <Myself> TestBot, adduser Myself!~myself@my.host.example.com admins
 ```
 
-This will add the mask 'Myself!~myself@my.host.example.com' to the group 'admins'.
+This will add the mask `Myself!~myself@my.host.example.com` to the group `admins`.
