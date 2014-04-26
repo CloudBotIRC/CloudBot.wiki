@@ -1,4 +1,4 @@
-This page contains a tutorial on creating a command plugin.
+This page contains a tutorial on creating a command module.
 ===========================================================
 
 ### Example command
@@ -37,7 +37,7 @@ If you look at the 'echo' command, you can see that it's pretty simple. It accep
 The 'text' variables represents the arguments for that are used with the command. Then CloudBot will take anything
 returned by the function, and spit it back into the irc channel.
 
-Here's an example of what would happen with this 'echo' plugin:
+Here's an example of what would happen with this 'echo' module:
 
 ```
 <Luke> TestBot, echo hi
