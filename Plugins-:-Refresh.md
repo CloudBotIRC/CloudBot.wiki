@@ -1,4 +1,4 @@
-# Writing Modules for CloudBot Refresh / CloudBot 3
+# Writing Modules for CloudBot Refresh
 
 Writing modules for CloudBot is simple!  This guide seeks to explain everything you need to do to.
 
