@@ -142,7 +142,7 @@ Here are the different arguments you can ask for, and what they do:
 | chan  | String | Channel the command/regex is in | all |
 | nick  | String | Nick of the user using the command/regex | all |
 | server | String | Server the command/regex is used on | all |
-| db | SQLAlchemy database connection | all |
+| db | SQLAlchemy database connection | Database connection, more info will be added later| all |
 | input | Input | "Input" object, containing parameters as attributes | all |
 | conn | BotConnection | Server-specific connection object | all |
 | bot | CloudBot | Main bot object | all |
