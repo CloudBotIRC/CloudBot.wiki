@@ -134,6 +134,7 @@ dynamic arguments like this.
 
 
 Here are the different arguments you can ask for, and what they do:
+
 | Name  | Type   | What it is   | What hooks can use it |
 | ----  | ------ | ------------ | --------------------- |
 | text  | String | Arguments to the command | command |
@@ -150,6 +151,7 @@ There are also a few functions which you can ask for, and get passed as paramete
 actually functions, and can be called with name(parameters).
 
 Here are some different methods you can use:
+
 | Name      | Usage | What it does |
 | ----      | ----- | ------------ |
 | message   | message("hi") | Messages the channel |
