@@ -1,10 +1,8 @@
 # Writing Modules for CloudBot Refresh / CloudBot 3
 
-Writing plugins for CloudBot is simple!  This page seeks to detail all you need to know to write your own plugins.
+Writing modules for CloudBot is simple!  This guide seeks to explain everything you need to do to.
 
 If you have any trouble understanding the guide, come chat with us in the #cloudbot IRC channel on irc.esper.net.
-
-(We'd also love it if you helped give back to CloudBot! Send us your custom plugins for inclusion :])
 
 ## Note on 'modules'
 
@@ -14,13 +12,17 @@ They are renamed to modules in refresh, but are essentially the same thing.
 
 ## Module structure
 
-Every module written for CloudBot is essentially a python file located in the **modules** directory. The module must be written in python 3, and the file name must end in **.py** to be detected by CloudBot.
+Every module written for CloudBot is essentially a python file located in the **modules** directory.
+The module must be written in python 3, and the file name must end in **.py** to be detected by CloudBot.
 
-Each module file may contain any number of hooks, to create commands, listen to events, watch input for certain patterns, or control other plugins.
+Each module file may contain any number of hooks, to create commands, listen to events,
+watch input for certain patterns, or control other plugins.
 
 ## Hook types
 
-### The command hook
+Here are a few example hook types. We'll go into more detail later, but this lists all the ones you can use
+
+### Command Hook
 
 The command hook can be used to register a command in CloudBot.
 
@@ -34,69 +36,33 @@ def echo(text):
     return text + " " + text
 ```
 
-TODO: this page needs more
-
-## Some example plugins - learning by example
-
-### usage:
-```
-<Luke> .echo dance
-<MyNewCloudBot> (Luke) dancedance
-```
-
-### explanation:
-
-This defines a command that replies with twice its input. It can be invoked by saying phrases in a channel the bot is in, notably ".echo", "MyNewCloudBot: echo", "MyNewCloudBot; echo", and "MyNewCloudBot, echo" (assuming the bot's nick is "MyNewCloudBot").
-
-It is important to note that any output a command **return**s will be printed in the channel the command was used in. Of course, you don't need to use return as you can just use one of the functions detailed near the bottom of this page.
-
-CloudBot continually scans the `./plugins` directory for new or changed .py files. When it finds one, it runs it and examines each function to see whether it is a plugin. If it is, the plugin is loaded.
-
-The decorators found in util/hook.py mark functions as plugins of various types.
-
-## Plugin hooks
-
-There are four types of plugin hooks: commands, regexes, events, and sieves. The hook type is assigned to plugin functions using decorators found in 'util/hook.py'.
-
-There is also a secondary hook type: '@hook.singlethread'
-
-It indicates that the function should run in its own thread. Note that, in that case, you can't use the existing database connection object.
-
-### Command Hook
-
-`@hook.command`
-`@hook.command(mycommand)`
-
-Commands run when the beginning of a normal chat line matches one of `.command`, `botnick: command`, `botnick; command`, or `botnick, command`, where `command` is the command name, and `botnick` is the bot's nick on the server.
-
-Commands respond to abbreviated forms: a command named "`dictionary`" will be invoked on both "`.dictionary`" and "`.dict`". If an abbreviated command is ambiguous, the bot will return with a list of possibilities: given commands "`dictionary`" and "`dice`", attempting to run command "`.di`" will make the bot say "`did you mean dictionary or dice?`".
-
-When `@hook.command` is used without arguments, the command name is set to the function name. When given an argument, it is used as the command name. This allows one function to respond to multiple commands:
-
-```py
-from util import hook
-
-@hook.command('hi')
-@hook.command
-def hello(inp):
-    return "Hey there!"
-```
-
-Users can invoke this function with either "`.hello`" or "`.hi`" (note that they will have to add (junk) arguments, for a way to fix this, please see the "advanced hook types" section).
-
-The first argument, inp, will be the text that occurs after the command. (e.g., "bar" in ".foo bar").  You can split this  with `inp.split(" ")`. For the other arguments, see the "shared arguments
 
 ### Regex Hook
 
 `@hook.regex(myregex)`
 
-Takes an argument corresponding to the regex string (not the compiled regex), followed by optional flags. Each line of chat is matched against the provided regex pattern; if  it finds a matc, the hooked function will be called with the match object.
+Takes an argument corresponding to the regex string, or compiled regex, followed by optional flags.
+Each line of chat is matched against the provided regex pattern; if the bot finds a match, the hooked function will be
+called with the match object.
+
+Here's an example that will match the regex `^Hi TestBot(!|\?|\.)?$`, and will return `Hi!` to the user saying it.
+
+```py
+from util import hook
+
+
+@hook.regex(r"^Hi TestBot(!|\?|\.)?$")
+def hi_hook(match):
+    return "Hi!"
+```
 
 ### Event Hook
 
 `@hook.event(myevent)`
 
-Event hooks are called whenever a specific IRC command is issued. For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument. Using '*' as the argument will hook all IRC activity.
+Event hooks are called whenever a specific IRC command is issued.
+For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument.
+Using '*' as the argument will hook all IRC activity.
 
 Some useful events to hook onto are:
 
@@ -105,98 +71,135 @@ Some useful events to hook onto are:
 * NICK - called when a user changes nick
 * 004 - called when the bot is connected to the network and ready to accept input
 
-The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"]. Details on what other types of event return will be added soon.
+The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"].
+Details on what other types of event return will be added soon.
 
-Here's an example event hook that will make the bot join two password-protected channels:
+Here's an example event hook that will make the bot join two password-protected channels, when the bot starts up.
+
+Note the "conn" argument to this hook. That's optional for hooks, and is just there so that conn.send can be run.
+We'll go into more detail into it, and other arguments below.
 
 ```py
 from util import hook
 
 @hook.event("004")
-def onready(paramlist, conn=None):
+def onready(paramlist, conn):
     conn.send("JOIN #channel1 password1")
     conn.send("JOIN #channel2 password2")
 ```
 
-> Needs to be expanded
 
 ### Sieve Hook
-`@hook.sieve(bot, input, func, type, args)`
 
-Allows you filter or cancel different actions.
+`@hook.sieve()`
 
-To cancel a action, `return None`.
+All sieve hooks loaded are called whenever before other command, event or regex hook is called. Sieves can be used to
+control, or filter hooks.
 
-> Needs to be expanded
+Here's an example sieve which won't let any commands be used in the channel '#channel1'.
 
-### Secondary Hook: Singlethread
-`@hook.singlethread`
+Note that any method using @hook.sieve, unlike other hooks, must take exactly 3 arguments.
 
-This is a secondary hook, used to tell a hook to run on its own thread. (note that the existing database connection will be unusable).
+The first argument is 'bot', the second is 'input', and the third is 'plugin'.
 
-```py
-@hook.singlethread
-@hook.command('hi', adminonly=True)
-```
-
-### Shared Arguments:
-
-These arguments are shared by functions of all hook types:
-
-* inp -- the command arguments.
-* nick -- string, the nickname of whoever sent the message.
-* channel -- string, the channel the message was sent on. Equal to nick if it's a private message.
-* msg -- string, the line that was sent.
-* raw -- string, the raw full line that was sent.
-* re -- the result of doing re.match(hook, msg).
-* input -- the triggering line of text.
-* bot -- the running bot object.
-* db -- the database connection object.
-
-### useful functions:
-
-* message("msg"): obvious (Luke! Want to dance?)
-* action("action"): makes the bot act something out (* **MyNewCloudBot** dances with Luke!)  
-* reply("msg"): makes the bot say something with the name of the user who triggered the hook ((**Luke**) That was fun!) )
-* message("msg", target="target"): sends msg to target (**MyNewCloudBot** => **Luke**: Psst, let's do it again!)
-* (other irc commands, like mode, topic, etc)  
-
-#### usage:
-
-In order to use these, you must pass them as a `Nonetype` argument to your function, like so:
+If the sieve returns the same input that it was given, the plugin continues normally. If `None` is returned, then the
+plugin running is canceled, and the command/regex/event is not run.
 
 ```py
 from util import hook
-@hook.command
-def say_something(inp, message=None, action=None, nick=None):
-    action("is going to say something that " + nick + " told me to say!")
-    message(inp)
+
+
+@hook.sieve()
+def mysieve(bot, input, plugin):
+    if plugin.type == "command":  # if this is a command
+        if input.chan == "#channel1":  # if the channel is #channel1
+            return None  # return None, canceling the action
+
+    return input # return input, so that the command will be run
 ```
 
+
+### Shared Arguments
+
+Part of the cool thing with CloudBot plugin hooks, is that what arguments your plugin is given, depends on the names of
+the arguments.
+
+So if I define a command, `def mycommand(text)`, all it's given is the 'text' argument.
+
+If I define, `def mycommand(text, bot, chan)`, then it's given the 'text' argument, the 'bot' argument, and the 'chan'
+argument.
+
+This can be done for any hook, **except sieve hooks**. Sieve hook parameters are fixed, but all other hooks can have
+dynamic arguments like this.
+
+
+Here are the different arguments you can ask for, and what they do:
+| Name  | Type   | What it is   | What hooks can use it |
+| ----  | ------ | ------------ | --------------------- |
+| text  | String | Arguments to the command | command |
+| match | Match  | Regex match | regex |
+| chan  | String | Channel the command/regex is in | all |
+| nick  | String | Nick of the user using the command/regex | all |
+| server | String | Server the command/regex is used on | all |
+| db | SQLAlchemy database connection | all |
+| input | Input | "Input" object, containing parameters as attributes | all |
+| conn | BotConnection | Server-specific connection object | all |
+| bot | CloudBot | Main bot object | all |
+
+There are also a few functions which you can ask for, and get passed as parameters. They are like the above, but are
+actually functions, and can be called with name(parameters).
+
+Here are some different methods you can use:
+| Name      | Usage | What it does |
+| ----      | ----- | ------------ |
+| message   | message("hi") | Messages the channel |
+| reply     | reply("hi") | Sends a reply to the channel, prefixed with (Nick) |
+| action    | action("something") | Performs an action in the channel, like /me |
+| ctcp      | ctcp("msg", "VERSION", nick) | Sends a CTCP message to the specified user |
+| notice    | notice("Incorrect args") | Notices a user |
+| has_permission | has_permission("botcontrol") | Checks if the user has a specified permission (bot-specific) |
+
+
+Here's an example command which uses the 'message' function to raw message something.
+
 ```
-<Luke> .say_something I love to dance! :D
-* MyNewCloudBot is going to say something that Luke told me to say!
-<MyNewCloudBot> I love to dance! :D
+from util import hook
+
+
+@hook.command()
+def mycmd(text, message):
+    message("Hi people, someone said '" + text + "'")
 ```
 
-(these must me used as arguments to the plugin, not the hook itself)
+### Permissions
 
-### advanced hook types:
+Sometimes you want to define a command, but don't want just anyone to have access to it.
 
-For hooks that should only work for admins, add `permissions=["adminonly"]` to the hook (not the function). ie:
+You can specify a 'permission' which anyone wanting to use your command will need, by adding a
+`permissions=["permissionname"]` argument to your `@hook.command`. For example, `@hook.command(permissions=["botcontrol"])`.
 
-```py
-@hook.command('hi', permissions=["adminonly"])
+Example command requiring the 'botcontrol' permission:
+
 ```
-You can also use other permissions you make up, and add them to the config under permissions.
+from util import hook
 
 
-If a hook should not show help when used without arguments, add `autohelp=False` to the hook (not the function). ie:
-
-```py
-@hook.command('hi', autohelp=True)
+@hook.command(permissions=["botcontrol"])
+def mycmd(text, message):
+    message(text)
 ```
-(this is only relevant on command hooks)
-## Getting Help
 
-If you need help with anything on this page, head on over to [#CloudBot](irc://irc.esper.net/cloudbot)!
+This command just raw messages the input text. This isn't something you want to give to anyone though, so only people
+with access to botcontrol can use it.
+
+Permissions are mainly controlled in the config, under each connection object. There are predefined groups, like
+'admins', which have certain permissions. 'admins' has access to botcontrol by default, so you can add yourself to it
+to gain access to this command.
+
+There's also a utility command that you can use to add a user to a group, which can be accessed like so:
+
+```
+<Myself> TestBot, adduser Myself!~myself@my.host.example.com admins
+```
+
+This will add the mask 'Myself!~myself@my.host.example.com' to the group 'admins'.
