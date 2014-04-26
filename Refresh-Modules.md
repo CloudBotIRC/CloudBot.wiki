@@ -18,6 +18,9 @@ The module must be written in python 3, and the file name must end in **.py** to
 Each module file may contain any number of hooks, to create commands, listen to events,
 watch input for certain patterns, or control other plugins.
 
+## Detailed first-command guide
+
+If this is your first time writing modules for CloudBot, check out the [Writing your first command module](https://github.com/ClouDev/CloudBot/wiki/Modules-:-Refresh-:-Command-Details) guide.
 ## Hook types
 
 Here are a few example hook types. We'll go into more detail later, but this lists all the ones you can use
