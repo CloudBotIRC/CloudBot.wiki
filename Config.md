@@ -1,6 +1,8 @@
 # Configuration
 
-CloudBot uses a JSON-formatted configuration file to hold settings, named **config**.
+CloudBot uses a JSON-formatted configuration file to hold settings, named **config.json**.
+
+Note! This guide is still written for the old config format. It needs to be re-written for the new format.
 
 ## Default Config
 
