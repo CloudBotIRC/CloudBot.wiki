@@ -2,20 +2,17 @@
 
 Welcome to the wiki for Cloudbot, the open source, easy to use Python IRC bot!
 
-## Important Pages
-
-* [Configuration](http://git.io/cloudbotircconfig)
-* [Writing Plugins](http://git.io/cloudbotircplugins)
-
 ## Refresh
 
-Refresh is a branch in CloudBot, which cleans up the internals of the bot a ton, and is also migrated to Python 3.2.
+Refresh (this repo) is a fork CloudBot, which cleans up the internals of the bot a ton, and is also migrated to Python 3.2.
 
-A guide on writing refresh modules can be found here: https://github.com/ClouDev/CloudBot/wiki/Writing-Refresh-Modules
+## Guides
 
-Guide on configuring refresh is still TODO.
+Guide to writing modules can be found at https://github.com/CloudBotIRC/CloudBot/wiki/Modules
+
+Guide on configuration is still TODO.
+
 ## Other
-
 * [Other Bots](http://git.io/cloudbotircinsp)
 
 ## Developers
