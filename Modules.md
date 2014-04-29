@@ -20,7 +20,7 @@ watch input for certain patterns, or control other plugins.
 
 ## Detailed first-command guide
 
-If this is your first time writing modules for CloudBot, check out the [Writing your first command module](https://github.com/ClouDev/CloudBot/wiki/Writing-your-first-command-module) guide.
+If this is your first time writing modules for CloudBot, check out the [Writing your first command module](https://github.com/CloudBotIRC/CloudBot/wiki/Writing-your-first-command-module) guide.
 ## Hook types
 
 Here are a few example hook types. We'll go into more detail later, but this lists all the ones you can use
