@@ -12,12 +12,10 @@ Guide to writing modules can be found at https://github.com/CloudBotIRC/CloudBot
 
 Guide on configuration is still TODO.
 
-## Other
-* [Other Bots](http://git.io/cloudbotircinsp)
-
 ## Developers
 * [Luke Rogers](http://git.io/theluke)
 * [neersighted](http://git.io/neersighted)
+* [daboross](http://git.io/dabo)
 
 ### Thanks to
 * [rmmh](http://git.io/rmmh)
