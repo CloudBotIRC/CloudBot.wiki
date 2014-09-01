@@ -61,7 +61,7 @@ def hi_hook(match):
 
 ### Event Hook
 
-`@hook.event(myevent)`
+`@hook..irc_raw(myevent)`
 
 Event hooks are called whenever a specific IRC command is issued.
 For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument.
