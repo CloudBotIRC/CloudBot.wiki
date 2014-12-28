@@ -58,7 +58,6 @@ Here's an example that will match the regex `^Hi TestBot(!|\?|\.)?$`, and will r
 ```py
 from cloudbot import hook
 
-
 @hook.regex(r"^Hi TestBot(!|\?|\.)?$")
 def hi_hook(match):
     return "Hi!"
