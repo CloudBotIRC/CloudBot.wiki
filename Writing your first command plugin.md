@@ -22,10 +22,12 @@ function should be registered as a bot command.
 
 Any bot command can be called from an irc channel in the following ways:
 
+```
 - .<command> <arguments>
 - TestBot: <command> <arguments>
 - TestBot; <command> <arguments>
 - TestBot, <command> <arguments>
+```
 
 This is assuming that the bot's name is **TestBot**, and that the **command_prefix** is set to '.' in the bot's config.
 
