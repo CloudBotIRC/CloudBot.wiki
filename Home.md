@@ -4,7 +4,7 @@ Welcome to the wiki for Cloudbot, the open source, easy to use Python IRC bot!
 
 ## Refresh
 
-Refresh (this repo) is a fork CloudBot, which cleans up the internals of the bot a ton, and is also migrated to Python 3.2.
+Refresh (this repo) is a fork CloudBot, which cleans up the internals of the bot a ton, and is also migrated to Python 3.4.
 
 ## Guides
 
