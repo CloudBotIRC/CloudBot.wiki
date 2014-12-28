@@ -8,7 +8,7 @@ Refresh (this repo) is a fork CloudBot, which cleans up the internals of the bot
 
 ## Guides
 
-Guide to writing modules can be found at https://github.com/CloudBotIRC/CloudBot/wiki/Modules
+Guide to writing plugins can be found at https://github.com/CloudBotIRC/CloudBot/wiki/Plugins
 
 Guide on configuration is still TODO.
 
