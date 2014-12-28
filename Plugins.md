@@ -1,10 +1,10 @@
-# Writing plugins for CloudBot Refresh
+# Writing Plugins for CloudBot Refresh
 
 Writing plugins for CloudBot is simple!  This guide seeks to explain everything you need to do to.
 
 If you have any trouble understanding the guide, come chat with us in the #cloudbot IRC channel on irc.esper.net.
 
-## plugin structure
+## Plugin structure
 
 Every plugin written for CloudBot is essentially a python file located in the **plugins** directory.
 The plugin must be written in python 3, and the file name must end in **.py** to be detected by CloudBot.
@@ -33,6 +33,17 @@ def echo(text):
     return text + " " + text
 ```
 
+If you want hook to respond to multiple commands, you can pass them as arguments to the hook.
+
+```py
+from cloudbot import hook
+
+@hook.command("echo", "hello")
+def echo(text):
+    return text + " " + text
+```
+
+With this example, the hook will be triggered by `.echo` or `.hello`
 
 ### Regex Hook
 
