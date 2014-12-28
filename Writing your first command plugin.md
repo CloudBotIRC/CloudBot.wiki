@@ -49,7 +49,7 @@ Here's an example of what would happen with this 'echo' plugin:
 #### Other ways you can use it
 
 The 'echo' command is called with 'TestBot, echo', just because the function name is 'echo', however you can pass
-@hook.command a different name if you wanted to.
+@hook.command a different name if you wanted to, or even multiple names.
 
 Take this plugin for example:
 ```
@@ -60,7 +60,7 @@ from cloudbot import hook
 def simple(text):
     return text + " " + text
 
-@hook.command(["complexecho1", "com"])
+@hook.command("complexecho1", "com")
 def complex(text):
     return text + " " + text + " " + text
 ```
