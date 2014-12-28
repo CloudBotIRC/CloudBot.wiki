@@ -28,6 +28,7 @@ Here's an example command which will return the input given to it, added to itse
 ```py
 from cloudbot import hook
 
+
 @hook.command()
 def echo(text):
     return text + " " + text
@@ -37,6 +38,7 @@ If you want hook to respond to multiple commands, you can pass them as arguments
 
 ```py
 from cloudbot import hook
+
 
 @hook.command("echo", "hello")
 def echo(text):
@@ -57,6 +59,7 @@ Here's an example that will match the regex `^Hi TestBot(!|\?|\.)?$`, and will r
 
 ```py
 from cloudbot import hook
+
 
 @hook.regex(r"^Hi TestBot(!|\?|\.)?$")
 def hi_hook(match):
@@ -88,6 +91,7 @@ We'll go into more detail into it, and other arguments below.
 
 ```py
 from cloudbot import hook
+
 
 @hook.event("004")
 def onready(paramlist, conn):
@@ -171,7 +175,7 @@ Here are some different methods you can use:
 
 Here's an example command which uses the 'message' function to raw message something.
 
-```
+```py
 from cloudbot import hook
 
 
@@ -189,7 +193,7 @@ You can specify a 'permission' which anyone wanting to use your command will nee
 
 Example command requiring the 'botcontrol' permission:
 
-```
+```py
 from cloudbot import hook
 
 
