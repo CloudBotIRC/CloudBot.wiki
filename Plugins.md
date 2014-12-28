@@ -1,26 +1,20 @@
-# Writing Modules for CloudBot Refresh
+# Writing plugins for CloudBot Refresh
 
-Writing modules for CloudBot is simple!  This guide seeks to explain everything you need to do to.
+Writing plugins for CloudBot is simple!  This guide seeks to explain everything you need to do to.
 
 If you have any trouble understanding the guide, come chat with us in the #cloudbot IRC channel on irc.esper.net.
 
-## Note on 'modules'
+## plugin structure
 
-The CloudBot Refresh concept of a 'module' is the same as the CloudBot Develop concept of a 'plugin'.
+Every plugin written for CloudBot is essentially a python file located in the **plugins** directory.
+The plugin must be written in python 3, and the file name must end in **.py** to be detected by CloudBot.
 
-They are renamed to modules in refresh, but are essentially the same thing.
-
-## Module structure
-
-Every module written for CloudBot is essentially a python file located in the **modules** directory.
-The module must be written in python 3, and the file name must end in **.py** to be detected by CloudBot.
-
-Each module file may contain any number of hooks, to create commands, listen to events,
+Each plugin file may contain any number of hooks, to create commands, listen to events,
 watch input for certain patterns, or control other plugins.
 
 ## Detailed first-command guide
 
-If this is your first time writing modules for CloudBot, check out the [Writing your first command module](https://github.com/CloudBotIRC/CloudBot/wiki/Writing-your-first-command-module) guide.
+If this is your first time writing plugins for CloudBot, check out the [Writing your first command plugin](https://github.com/CloudBotIRC/CloudBot/wiki/Writing-your-first-command-plugin) guide.
 ## Hook types
 
 Here are a few example hook types. We'll go into more detail later, but this lists all the ones you can use
@@ -32,7 +26,7 @@ The command hook can be used to register a command in CloudBot.
 Here's an example command which will return the input given to it, added to itself.
 
 ```py
-from util import hook
+from cloudbot import hook
 
 @hook.command()
 def echo(text):
@@ -51,7 +45,7 @@ called with the match object.
 Here's an example that will match the regex `^Hi TestBot(!|\?|\.)?$`, and will return `Hi!` to the user saying it.
 
 ```py
-from util import hook
+from cloudbot import hook
 
 
 @hook.regex(r"^Hi TestBot(!|\?|\.)?$")
@@ -83,7 +77,7 @@ Note the "conn" argument to this hook. That's optional for hooks, and is just th
 We'll go into more detail into it, and other arguments below.
 
 ```py
-from util import hook
+from cloudbot import hook
 
 @hook.event("004")
 def onready(paramlist, conn):
@@ -109,7 +103,7 @@ If the sieve returns the same input that it was given, the plugin continues norm
 plugin running is canceled, and the command/regex/event is not run.
 
 ```py
-from util import hook
+from cloudbot import hook
 
 
 @hook.sieve()
@@ -168,7 +162,7 @@ Here are some different methods you can use:
 Here's an example command which uses the 'message' function to raw message something.
 
 ```
-from util import hook
+from cloudbot import hook
 
 
 @hook.command()
@@ -186,7 +180,7 @@ You can specify a 'permission' which anyone wanting to use your command will nee
 Example command requiring the 'botcontrol' permission:
 
 ```
-from util import hook
+from cloudbot import hook
 
 
 @hook.command(permissions=["botcontrol"])
