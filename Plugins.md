@@ -66,11 +66,11 @@ def hi_hook(match):
     return "Hi!"
 ```
 
-### Event Hook
+### IRC_RAW Hook
 
 `@hook.irc_raw(myevent)`
 
-Event hooks are called whenever a specific IRC command is issued.
+IRC_RAW hooks are called whenever a specific IRC command is issued.
 For example, to run some code whenever a user talks, you can use 'PRIVMSG' as the argument.
 Using '*' as the argument will hook all IRC activity.
 
@@ -84,7 +84,7 @@ Some useful events to hook onto are:
 The first argument returned for 'PRIVMSG' be a two-element list of the form ["#channel", "text"].
 Details on what other types of event return will be added soon.
 
-Here's an example event hook that will make the bot join two password-protected channels, when the bot starts up.
+Here's an example IRC_RAW hook that will make the bot join two password-protected channels, when the bot starts up.
 
 Note the "conn" argument to this hook. That's optional for hooks, and is just there so that conn.send can be run.
 We'll go into more detail into it, and other arguments below.
