@@ -93,7 +93,7 @@ We'll go into more detail into it, and other arguments below.
 from cloudbot import hook
 
 
-@hook.event("004")
+@hook.irc_raw(“004”)
 def onready(paramlist, conn):
     conn.send("JOIN #channel1 password1")
     conn.send("JOIN #channel2 password2")
