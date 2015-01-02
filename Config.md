@@ -11,68 +11,97 @@ On first run config.default should be present.  Rename it to config and modify t
 ```json
 
 {
-  "connections":
-  {
-    "esper":
-    {
-      "server": "irc.esper.net",
-      "nick": "MyCloudBot",
-      "user": "cloudbot",
-      "realname": "CloudBot - http://git.io/cloudbotirc",
-      "mode": "",
-      "nickserv_password": "",
-      "nickserv_user": "",
-      "channels": ["#cloudbot", "#cloudbot2"],
-      "invite_join": true,
-      "auto_rejoin": false,
-      "command_prefix": "."
-    }
-  },
-  "disabled_plugins": [],
-  "disabled_commands": [],
-  "acls": {},
-  "api_keys":
-  {
-    "tvdb": "",
-    "wolframalpha": "",
-    "lastfm": "",
-    "rottentomatoes": "",
-    "soundcloud": "",
-    "twitter_consumer_key": "",
-    "twitter_consumer_secret": "",
-    "twitter_access_token": "",
-    "twitter_access_secret": "",
-    "wunderground": "",
-    "googletranslate": "",
-    "rdio_key": "",
-    "rdio_secret": ""
-  },
-  "permissions": {
-    "admins": {
-      "perms": ["adminonly", "addfactoid", "delfactoid", "ignore", "botcontrol", "permissions_users", "op"],
-      "users": ["examplea!user@example.com", "exampleb!user@example.com"]
+    "connections": [
+        {
+            "name": "esper",
+            "connection": {
+                "server": "irc.esper.net",
+                "port": 6667,
+                "ssl": false,
+                "ignore_cert": true,
+                "password": ""
+            },
+            "nick": "MyCloudBot",
+            "user": "cloudbot",
+            "real_name": "CloudBotRefresh - http://cloudbot.pw",
+            "avoid_notices": false,
+            "channels": [
+                "#cloudbot",
+                "#cloudbot2"
+            ],
+            "disabled_commands": [],
+            "acls": {},
+            "nickserv": {
+                "enabled": false,
+                "nickserv_password": "",
+                "nickserv_user": "",
+                "nickserv_name": "nickserv",
+                "nickserv_command": "IDENTIFY"
+            },
+            "permissions": {
+                "admins": {
+                    "perms": [
+                        "addfactoid",
+                        "delfactoid",
+                        "ignore",
+                        "botcontrol",
+                        "plpaste",
+                        "permissions_users",
+                        "op"
+                    ],
+                    "users": [
+                        "examplea!user@example.com",
+                        "exampleb!user@example.com"
+                    ]
+                },
+                "moderators": {
+                    "perms": [
+                        "addfactoid",
+                        "delfactoid",
+                        "ignore"
+                    ],
+                    "users": [
+                        "examplec!user@example.com"
+                    ]
+                },
+                "trusted": {
+                    "perms": [
+                        "addfactoid",
+                        "delfactoid"
+                    ],
+                    "users": [
+                        "exampled!user@example.com"
+                    ]
+                }
+            },
+            "plugins": {},
+            "command_prefix": "."
+        }
+    ],
+    "api_keys": {
+        ...
     },
-    "moderators": {
-      "perms": ["addfactoid", "delfactoid", "ignore"],
-      "users": ["examplec!user@example.com"]
-    }
-  },
-  "plugins":
-  {
-    "factoids":
-    {
-      "prefix": false
+    "database": "sqlite:///cloudbot.db",
+    "user_agent": "CloudBot/3.0 - CloudBot Refresh <https://github.com/CloudBotIRC/CloudBot/>",
+    "plugin_loading": {
+        "use_whitelist": false,
+        "blacklist": [
+            "update"
+        ],
+        "whitelist": []
     },
-    "ignore":
-    {
-      "ignored": []
+    "developer_mode": {
+        "config_reloading": true,
+        "plugin_reloading": false,
+        "console_debug": false,
+        "file_debug": true
+    },
+    "logging": {
+        "show_plugin_loading": true,
+        "show_motd": true,
+        "show_server_info": true,
+        "raw_file_log": false
     }
-  },
-  "censored_strings":
-  [
-    "mypass",
-    "mysecret"
-  ]
 }
 
 ```
