@@ -4,7 +4,10 @@ CloudBot uses APIs (or [Application Programming Interfaces](https://en.wikipedia
 
 ## Table of Contents
 
-* [Bing](
+* [Bing](#bing)
+* [TVDB](#tvdb)
+
+## Instructions
 
 ### Bing
 Used by: _bing.py_
