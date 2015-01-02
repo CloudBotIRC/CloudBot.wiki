@@ -140,20 +140,26 @@ You can clone this section, and add a coma to make a second connection.
 ```json
 {
           "connections":
-          {
-            "Server1":
+          [
             {
+              "name": "ServerOne",
+              "connection": {
+                  "server": "irc.my.net",
+                  ...
+              },
+              "nick": "MyFirstBot",
               ...
-              "stayalive": false,
-              "stayalive_delay": 20
             },
-            "Server2":
             {
-              "server": "irc.my.net",
-              "nick": "MyNewCloudBot",
+              "name": "ServerTwo",
+              "connection": {
+                  "server": "irc.other.net",
+                  ...
+              },
+              "nick": "MySecondBot",
               ...
             }
-          },
+          ],
           ...
 }
 ```
