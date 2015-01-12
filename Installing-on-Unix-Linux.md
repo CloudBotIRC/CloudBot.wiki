@@ -1,5 +1,3 @@
-## Installing on Unix Systems
-
 ### Downloading
 
 #### Archive
