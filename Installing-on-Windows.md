@@ -1,5 +1,3 @@
-## Installing on Windows
-
 ### Getting Ready
 
 We recommend that use you use a *unix system to run CloudBot in production, or Vagrant when developing CloudBot. However, it is possible to install natively on Windows.
