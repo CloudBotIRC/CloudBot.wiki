@@ -1,11 +1,11 @@
 ### Downloading
 
 #### Archive
-Download CloudBot from [https://github.com/CloudBotIRC/CloudBot/zipball/python3.4.zip](https://github.com/CloudBotIRC/CloudBot/archive/python3.4.zip) and unzip, or execute the following commands:
+Download CloudBot from [https://github.com/CloudBotIRC/CloudBot/zipball/master.zip](https://github.com/CloudBotIRC/CloudBot/archive/master.zip) and unzip, or execute the following commands:
 ```
-curl -Ls https://github.com/CloudBotIRC/CloudBot/archive/python3.4.zip > CloudBot.zip
+curl -Ls https://github.com/CloudBotIRC/CloudBot/archive/master.zip > CloudBot.zip
 unzip CloudBot.zip
-cd CloudBot-python3.4
+cd CloudBot-master
 ```
 
 #### Git
@@ -32,7 +32,7 @@ Now we can install a python3.4 version of pip using the following command:
 curl -Ls https://bootstrap.pypa.io/get-pip.py | [sudo] python3.4
 ```
 
-Note that you need a **python3.4** version of pip, which is why we recommend using get-pip.py rather than installing python-pip or python3-pip in your system's package manager.
+Note that you need a **python 3.4** version of pip, which is why we recommend using get-pip.py rather than installing python-pip or python3-pip in your system's package manager.
 
 Finally, install the python dependencies using `pip` using the following command in the CloudBot directory:
 ```
