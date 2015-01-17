@@ -2,7 +2,7 @@
 
 We recommend that use you use a *unix system to run CloudBot in production, or Vagrant when developing CloudBot. However, it is possible to install natively on Windows.
 
-First, make sure you have python3.4 installed. It can be downloaded at [python.org](https://www.python.org/downloads/release/python-341/).
+First, make sure you have Python 3.4 installed. It can be downloaded at [python.org](https://www.python.org/downloads/release/python-341/).
 
 Next, you need to install `pip`.
 
@@ -15,7 +15,7 @@ If that doesn't work, follow [this guide](http://simpledeveloper.com/how-to-inst
 
 ### Downloading
 
-Download CloudBot from [https://github.com/CloudBotIRC/CloudBot/zipball/python3.4.zip](https://github.com/CloudBotIRC/CloudBot/archive/python3.4.zip).
+Download CloudBot from [https://github.com/CloudBotIRC/CloudBot/zipball/master.zip](https://github.com/CloudBotIRC/CloudBot/archive/master.zip).
 
 Unzip the resulting file, and continue to read this document.
 
