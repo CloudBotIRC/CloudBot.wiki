@@ -113,7 +113,7 @@ Note that any method using @hook.sieve, unlike other hooks, must take exactly 3 
 
 The first argument is 'bot', the second is 'even', and the third is 'plugin'.
 
-If the sieve returns the same input that it was given, the plugin continues normally. If `None` is returned, then the
+If the sieve returns the same event that it was given, the plugin continues normally. If `None` is returned, then the
 plugin running is canceled, and the command/regex/event is not run.
 
 ```py
@@ -154,7 +154,7 @@ Here are the different arguments you can ask for, and what they do:
 | nick  | String | Nick of the user using the command/regex | all |
 | server | String | Server the command/regex is used on | all |
 | db | SQLAlchemy database connection | Database connection, more info will be added later| all |
-| input | Input | "Input" object, containing parameters as attributes | all |
+| event | Event | "Event" object, containing parameters as attributes | all |
 | conn | BotConnection | Server-specific connection object | all |
 | bot | CloudBot | Main bot object | all |
 
