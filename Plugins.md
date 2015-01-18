@@ -111,7 +111,7 @@ Here's an example sieve which won't let any commands be used in the channel '#ch
 
 Note that any method using @hook.sieve, unlike other hooks, must take exactly 3 arguments.
 
-The first argument is 'bot', the second is 'input', and the third is 'plugin'.
+The first argument is 'bot', the second is 'even', and the third is 'plugin'.
 
 If the sieve returns the same input that it was given, the plugin continues normally. If `None` is returned, then the
 plugin running is canceled, and the command/regex/event is not run.
@@ -121,12 +121,12 @@ from cloudbot import hook
 
 
 @hook.sieve()
-def mysieve(bot, input, plugin):
+def mysieve(bot, event, plugin):
     if plugin.type == "command":  # if this is a command
-        if input.chan == "#channel1":  # if the channel is #channel1
+        if event.chan == "#channel1":  # if the channel is #channel1
             return None  # return None, canceling the action
 
-    return input # return input, so that the command will be run
+    return event # return event, so that the command will be run
 ```
 
 
