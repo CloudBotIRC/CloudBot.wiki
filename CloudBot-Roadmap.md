@@ -1,9 +1,9 @@
-## Official CloudBot RoadMap (February 2015)
+## Official CloudBot Roadmap (April 2015)
 
 ### General
- - [ ] Release 1.0.6???
+ - [ ] Release 1.0.9
  - [ ] Release 1.1 Bot + Plugins
- - [ ] Release 1.1 UserDocs
+ - [ ] Release 1.1 Documentation
 
 ### Core
 
