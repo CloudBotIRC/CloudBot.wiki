@@ -23,7 +23,6 @@ On first run config.default should be present.  Rename it to config and modify t
             },
             "nick": "MyCloudBot",
             "user": "cloudbot",
-            "real_name": "CloudBotRefresh - http://cloudbot.pw",
             "avoid_notices": false,
             "channels": [
                 "#cloudbot",
@@ -37,6 +36,12 @@ On first run config.default should be present.  Rename it to config and modify t
                 "nickserv_user": "",
                 "nickserv_name": "nickserv",
                 "nickserv_command": "IDENTIFY"
+            },
+            "ratelimit": {
+                "max_tokens": 17.5,
+                "restore_rate": 2.5,
+                "message_cost": 5,
+                "strict": true
             },
             "permissions": {
                 "admins": {
@@ -63,15 +68,6 @@ On first run config.default should be present.  Rename it to config and modify t
                     "users": [
                         "examplec!user@example.com"
                     ]
-                },
-                "trusted": {
-                    "perms": [
-                        "addfactoid",
-                        "delfactoid"
-                    ],
-                    "users": [
-                        "exampled!user@example.com"
-                    ]
                 }
             },
             "plugins": {},
@@ -79,10 +75,27 @@ On first run config.default should be present.  Rename it to config and modify t
         }
     ],
     "api_keys": {
-        ...
+        "tvdb": "",
+        "bing_azure": "",
+        "wolframalpha": "",
+        "lastfm": "",
+        "rottentomatoes": "",
+        "soundcloud": "",
+        "twitter_consumer_key": "",
+        "twitter_consumer_secret": "",
+        "twitter_access_token": "",
+        "twitter_access_secret": "",
+        "imgur_client_id": "",
+        "imgur_client_secret": "",
+        "wunderground": "",
+        "rdio_key": "",
+        "rdio_secret": "",
+        "google_dev_key": "",
+        "google_cse_id": "",
+        "octopart": "",
+        "wordnik": ""
     },
     "database": "sqlite:///cloudbot.db",
-    "user_agent": "CloudBot/3.0 - CloudBot Refresh <https://github.com/CloudBotIRC/CloudBot/>",
     "plugin_loading": {
         "use_whitelist": false,
         "blacklist": [
@@ -90,13 +103,19 @@ On first run config.default should be present.  Rename it to config and modify t
         ],
         "whitelist": []
     },
-    "developer_mode": {
+    "web": {
+      "enabled": true,
+      "address": "0.0.0.0",
+      "port": 8090,
+      "bot_name": "CloudBot"
+    },
+    "reloading": {
         "config_reloading": true,
-        "plugin_reloading": false,
-        "console_debug": false,
-        "file_debug": true
+        "plugin_reloading": false
     },
     "logging": {
+        "console_debug": false,
+        "file_debug": true,
         "show_plugin_loading": true,
         "show_motd": true,
         "show_server_info": true,
@@ -121,7 +140,6 @@ On first run config.default should be present.  Rename it to config and modify t
 
 * port: The port to connect to (6667)
 * user: The bot's username (cloudbot)
-* realname: Real name for whois (CloudBot - http://git.io/cloudbot)
 * server_password: Server password (None)
 * invite_join: Join channels on invite (True)
 * auto_rejoin: Rejoin channels on kick (False)
@@ -194,7 +212,7 @@ A collection of phrases that will be censored ([censored]) in the output
 
 ### Permissions
 
-Cloudbot uses a permission node based system.  Extrapolating from the example is straightforward.
+CloudBot uses a permission node based system.  Extrapolating from the example is straightforward.
 
 ## Getting Help
 
