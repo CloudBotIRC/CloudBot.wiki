@@ -18,5 +18,5 @@ Guide on configuration is still TODO.
 * [daboross](http://git.io/dabo)
 
 ### Thanks to
-* [rmmh](http://git.io/rmmh)
+* [rmmh](https://github.com/rmmh) for [skybot](https://github.com/rmmh/skybot), CloudBot's ancestor.
 * [The Noodle](https://github.com/thenoodle68)
