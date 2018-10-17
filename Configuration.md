@@ -6,7 +6,7 @@ Note! This guide is still written for the old config format. It needs to be re-w
 
 ## Default Config
 
-On first run config.default should be present.  Rename it to config and modify the settings.  The default config is as follows:
+On first run `config.default.json` should be present.  Rename it to `config.json` and modify the settings.  The default config is as follows:
 
 ```json
 
